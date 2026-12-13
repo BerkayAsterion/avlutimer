@@ -7,7 +7,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Avataria Asistan">
-    <title>Avataria Asistan | Avlu, Bahçe & Aşçı Sayaç Paneli</title>
+    <title>Avataria Asistan | Komuta Merkezi & Sayaç Paneli</title>
 
     <!-- Dinamik PWA Manifest ve İkon (Güvenli Başlatma) -->
     <script>
@@ -26,7 +26,7 @@
                     const manifest = {
                         name: 'Avataria Asistan',
                         short_name: 'Avataria',
-                        description: 'Avlu, Bahçe, Aşçı & Günlük Aktiflik Sayacı',
+                        description: 'Avlu, Bahçe, Aşçı, Evcil Hayvan & Günlük Aktiflik Sayacı',
                         start_url: location.href,
                         display: 'standalone',
                         background_color: '#020617',
@@ -66,44 +66,135 @@
         }
     </script>
     <style>
+        :root {
+            --bg-primary: #020617;
+            --bg-card: rgba(15, 23, 42, 0.85);
+            --bg-inner: rgba(2, 6, 23, 0.9);
+            --border-subtle: rgba(30, 41, 59, 0.9);
+            --accent-main: #f59e0b;
+            --accent-soft: rgba(245, 158, 11, 0.15);
+            --accent-text: #fcd34d;
+            --accent-gradient-from: #f59e0b;
+            --accent-gradient-to: #eab308;
+            --glow-1: rgba(245, 158, 11, 0.12);
+            --glow-2: rgba(16, 185, 129, 0.08);
+        }
+
+        [data-theme="emerald"] {
+            --bg-primary: #02100d;
+            --bg-card: rgba(6, 30, 26, 0.85);
+            --bg-inner: rgba(2, 16, 13, 0.92);
+            --border-subtle: rgba(19, 78, 74, 0.7);
+            --accent-main: #10b981;
+            --accent-soft: rgba(16, 185, 129, 0.16);
+            --accent-text: #6ee7b7;
+            --accent-gradient-from: #10b981;
+            --accent-gradient-to: #14b8a6;
+            --glow-1: rgba(16, 185, 129, 0.14);
+            --glow-2: rgba(20, 184, 166, 0.10);
+        }
+
+        [data-theme="sapphire"] {
+            --bg-primary: #03071e;
+            --bg-card: rgba(15, 23, 56, 0.85);
+            --bg-inner: rgba(5, 10, 32, 0.92);
+            --border-subtle: rgba(49, 46, 129, 0.7);
+            --accent-main: #38bdf8;
+            --accent-soft: rgba(56, 189, 248, 0.16);
+            --accent-text: #7dd3fc;
+            --accent-gradient-from: #0ea5e9;
+            --accent-gradient-to: #6366f1;
+            --glow-1: rgba(56, 189, 248, 0.14);
+            --glow-2: rgba(99, 102, 241, 0.12);
+        }
+
+        [data-theme="nebula"] {
+            --bg-primary: #0f0414;
+            --bg-card: rgba(34, 12, 46, 0.85);
+            --bg-inner: rgba(16, 5, 22, 0.92);
+            --border-subtle: rgba(112, 26, 117, 0.65);
+            --accent-main: #f43f5e;
+            --accent-soft: rgba(244, 63, 94, 0.16);
+            --accent-text: #fda4af;
+            --accent-gradient-from: #f43f5e;
+            --accent-gradient-to: #a855f7;
+            --glow-1: rgba(244, 63, 94, 0.14);
+            --glow-2: rgba(168, 85, 247, 0.12);
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            transition: background-color 0.35s ease;
+        }
+
+        .theme-card {
+            background-color: var(--bg-card);
+            border-color: var(--border-subtle);
+            transition: background-color 0.35s ease, border-color 0.35s ease, transform 0.2s ease;
+        }
+
+        .theme-inner {
+            background-color: var(--bg-inner);
+            border-color: var(--border-subtle);
+        }
+
+        .theme-accent-btn {
+            background: linear-gradient(135deg, var(--accent-gradient-from), var(--accent-gradient-to));
+        }
+
+        .theme-accent-text {
+            color: var(--accent-text);
+        }
+
+        .theme-accent-soft {
+            background-color: var(--accent-soft);
+            border-color: color-mix(in srgb, var(--accent-main) 40%, transparent);
+            color: var(--accent-text);
+        }
+
         ::-webkit-scrollbar { width: 8px; height: 8px; }
         ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.5); }
-        ::-webkit-scrollbar-thumb { background: rgba(245, 158, 11, 0.45); border-radius: 9999px; }
-        ::-webkit-scrollbar-thumb:hover { background: rgba(245, 158, 11, 0.75); }
+        ::-webkit-scrollbar-thumb { background: var(--accent-main); border-radius: 9999px; opacity: 0.6; }
 
         @keyframes finished-pulse {
             0%, 100% {
-                box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.55);
-                border-color: rgba(244, 63, 94, 0.9);
+                box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.6);
+                border-color: rgba(244, 63, 94, 0.95);
             }
             50% {
-                box-shadow: 0 0 28px 4px rgba(244, 63, 94, 0.25);
+                box-shadow: 0 0 32px 6px rgba(244, 63, 94, 0.3);
                 border-color: rgba(251, 191, 36, 0.95);
             }
         }
         .timer-finished-card {
-            animation: finished-pulse 1.6s infinite ease-in-out;
+            animation: finished-pulse 1.5s infinite ease-in-out !important;
+        }
+
+        .ring-progress {
+            transition: stroke-dashoffset 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
         }
     </style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col selection:bg-amber-500 selection:text-slate-950">
+<body class="text-slate-100 min-h-screen flex flex-col selection:bg-amber-500 selection:text-slate-950">
 
-    <!-- Arka Plan Ambiyans Işıkları -->
+    <!-- Dinamik Tema Arka Plan Işıkları -->
     <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
-        <div class="absolute -top-36 -left-36 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl"></div>
-        <div class="absolute top-1/3 -right-36 w-96 h-96 bg-yellow-500/10 rounded-full blur-3xl"></div>
-        <div class="absolute -bottom-36 left-1/3 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl"></div>
+        <div class="absolute -top-40 -left-40 w-[32rem] h-[32rem] rounded-full blur-3xl transition-colors duration-500" style="background: var(--glow-1)"></div>
+        <div class="absolute top-1/3 -right-40 w-[30rem] h-[30rem] rounded-full blur-3xl transition-colors duration-500" style="background: var(--glow-2)"></div>
+        <div class="absolute -bottom-40 left-1/3 w-[32rem] h-[32rem] rounded-full blur-3xl transition-colors duration-500" style="background: var(--glow-1)"></div>
     </div>
 
     <!-- Bildirim Mesaj Kutusu -->
     <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
-    <!-- Üst Gezinme Çubuğu -->
-    <header class="relative z-10 border-b border-slate-800/90 bg-slate-900/80 backdrop-blur-xl sticky top-0">
-        <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
-            <!-- Marka & Başlık -->
+    <!-- ÜST KOMUTA MERKEZİ & DURUM ŞERİDİ -->
+    <header class="relative z-20 border-b backdrop-blur-2xl sticky top-0 theme-card">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- Sol: Marka & Başlık -->
             <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 via-amber-500 to-orange-600 flex items-center justify-center shadow-lg shadow-amber-500/20 text-slate-950 font-extrabold text-lg">
+                <div class="w-11 h-11 rounded-2xl theme-accent-btn flex items-center justify-center shadow-lg text-slate-950 font-extrabold text-xl shrink-0">
                     ⏳
                 </div>
                 <div>
@@ -111,66 +202,91 @@
                         <h1 class="font-extrabold text-lg sm:text-xl tracking-tight text-white">
                             Avataria Asistan
                         </h1>
-                        <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">
-                            7/24
+                        <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full border theme-accent-soft">
+                            PRO PANEL
                         </span>
                     </div>
-                    <p class="text-xs text-slate-400">Avlu, Bahçe, Aşçı & Günlük Aktiflik Paneli</p>
+                    <p class="text-xs text-slate-400">Komuta Merkezi • Avlu, Bahçe, Aşçı, Evcil Hayvan & Etkinlik</p>
                 </div>
             </div>
 
-            <!-- Sağ Kontrol Araçları -->
+            <!-- Orta: Canlı Durum Göstergeleri -->
+            <div class="hidden xl:flex items-center gap-3 px-4 py-2 rounded-2xl border theme-inner">
+                <div class="flex items-center gap-2 pr-3 border-r border-slate-800">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span class="text-[11px] text-slate-400">Aktif Sayaç:</span>
+                    <span id="summary-active-count" class="font-mono text-xs font-extrabold text-white">0 / 8</span>
+                </div>
+                <div class="flex items-center gap-2 pr-3 border-r border-slate-800">
+                    <span class="text-[11px] text-slate-400">En Yakın Bitiş:</span>
+                    <span id="summary-next-timer" class="font-mono text-xs font-bold theme-accent-text">Yok</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="text-[11px] text-slate-400">Günlük Aktiflik:</span>
+                    <span id="summary-activity-mini" class="font-mono text-xs font-bold text-emerald-300">0 / 440</span>
+                </div>
+            </div>
+
+            <!-- Sağ: Tema Seçici, Canlı Saat ve Kontrol Butonları -->
             <div class="flex items-center gap-2 flex-wrap">
-                <!-- Canlı Saat (Mobil + Masaüstü görünür) -->
-                <div class="flex items-center gap-2 bg-slate-950/90 border border-slate-800 px-3 py-1.5 rounded-xl mr-1">
+                <!-- Canlı Dijital Saat -->
+                <div class="flex items-center gap-2 border px-3 py-1.5 rounded-xl theme-inner">
                     <span class="text-[11px] text-slate-400">Saat:</span>
-                    <span id="live-clock" class="font-mono text-xs font-bold text-amber-300">--:--:--</span>
+                    <span id="live-clock" class="font-mono text-xs sm:text-sm font-extrabold theme-accent-text">--:--:--</span>
+                </div>
+
+                <!-- 4 Profesyonel Tema Seçici -->
+                <div class="flex items-center gap-1 p-1 rounded-xl border theme-inner" title="Tema Değiştir">
+                    <button onclick="setTheme('obsidian')" id="theme-btn-obsidian" class="w-6 h-6 rounded-lg bg-amber-500 border-2 border-white/80 transition hover:scale-110" title="Obsidyen Altın"></button>
+                    <button onclick="setTheme('emerald')" id="theme-btn-emerald" class="w-6 h-6 rounded-lg bg-emerald-500 border-2 border-transparent transition hover:scale-110" title="Gece Zümrüdü"></button>
+                    <button onclick="setTheme('sapphire')" id="theme-btn-sapphire" class="w-6 h-6 rounded-lg bg-sky-500 border-2 border-transparent transition hover:scale-110" title="Kraliyet Safiri"></button>
+                    <button onclick="setTheme('nebula')" id="theme-btn-nebula" class="w-6 h-6 rounded-lg bg-rose-500 border-2 border-transparent transition hover:scale-110" title="Kızıl Nebula"></button>
                 </div>
 
                 <!-- Uygulama Olarak Kur (PWA) -->
-                <button id="btn-install-pwa" onclick="installPWA()" class="hidden items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-lg shadow-amber-500/20 transition active:scale-95" title="Telefona veya bilgisayara uygulama olarak kur">
+                <button id="btn-install-pwa" onclick="installPWA()" class="hidden items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold theme-accent-btn text-slate-950 shadow-lg transition active:scale-95">
                     <span>📲</span>
-                    <span>Uygulamayı Kur</span>
+                    <span>Kur</span>
                 </button>
 
-                <!-- Masaüstü / Mobil Bildirim Aç/Kapat -->
-                <button id="btn-notify" onclick="toggleNotifications()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition active:scale-95" title="Süre dolduğunda sistem bildirimini aç/kapat">
+                <!-- Sistem Bildirimi Aç/Kapat -->
+                <button id="btn-notify" onclick="toggleNotifications()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-200 transition active:scale-95">
                     <span id="notify-icon">🔔</span>
                     <span id="notify-status-text" class="hidden sm:inline">Bildirim Kapalı</span>
                 </button>
 
                 <!-- Ses Aç/Kapat -->
-                <button id="btn-sound-toggle" onclick="toggleSound()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition active:scale-95" title="Alarm Sesini Aç/Kapat">
+                <button id="btn-sound-toggle" onclick="toggleSound()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-200 transition active:scale-95">
                     <span id="sound-icon">🔊</span>
                     <span id="sound-text" class="hidden sm:inline">Ses Açık</span>
                 </button>
 
                 <!-- Sesi Test Et -->
-                <button onclick="playChime(true)" class="px-3 py-2 rounded-xl text-xs font-semibold bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/35 text-amber-300 transition active:scale-95">
+                <button onclick="playChime(true)" class="px-3 py-2 rounded-xl text-xs font-bold border theme-accent-soft transition active:scale-95 hover:brightness-110">
                     Sesi Test Et
                 </button>
             </div>
         </div>
     </header>
 
-    <!-- Ana İçerik Alanı -->
-    <main class="relative z-10 flex-1 max-w-6xl w-full mx-auto px-4 py-6 space-y-6">
+    <!-- ANA İÇERİK ALANI -->
+    <main class="relative z-10 flex-1 max-w-7xl w-full mx-auto px-4 py-6 space-y-6">
 
         <!-- ===================================================================== -->
-        <!-- ETKİNLİK MODÜLÜ BAŞLANGICI (AĞAÇ ETKİNLİĞİ - GEÇİCİ PANEL)           -->
+        <!-- 1. GEÇİCİ ETKİNLİK MODÜLÜ: AĞAÇ ETKİNLİĞİ TAKİP PANELİ                -->
         <!-- ===================================================================== -->
-        <section id="event-tree-section" class="bg-slate-900/90 backdrop-blur-xl border border-teal-500/35 rounded-3xl p-5 sm:p-6 shadow-2xl space-y-5">
-            <!-- Üst Başlık & Aşama Seçici -->
-            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-800">
-                <div class="flex items-center gap-3">
-                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-teal-400/20 to-emerald-500/20 border border-teal-400/40 flex items-center justify-center text-2xl shrink-0">
+        <section id="event-tree-section" class="backdrop-blur-2xl border rounded-3xl p-5 sm:p-6 shadow-2xl space-y-5 theme-card">
+            <!-- Üst Başlık & 5 Aşama Seçici -->
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-800/80">
+                <div class="flex items-center gap-3.5">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-teal-400/20 to-emerald-500/20 border border-teal-400/40 flex items-center justify-center text-2xl shrink-0 shadow-inner">
                         🌳
                     </div>
                     <div>
                         <div class="flex items-center gap-2 flex-wrap">
                             <h2 class="text-base sm:text-lg font-extrabold text-white">Ağaç Etkinliği Takip Paneli</h2>
-                            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-teal-500/15 text-teal-300 border border-teal-500/35">
-                                Geçici Etkinlik
+                            <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-teal-500/15 text-teal-300 border border-teal-500/35">
+                                Geçici Etkinlik Modülü
                             </span>
                         </div>
                         <p id="tree-stage-summary" class="text-xs text-slate-400 mt-0.5">
@@ -183,13 +299,13 @@
                 <div id="tree-stage-buttons" class="grid grid-cols-5 gap-1.5 sm:gap-2"></div>
             </div>
 
-            <!-- Orta Bölüm: Sulama Sayacı + Jeton Kapasite Hesaplayıcı -->
+            <!-- Orta Bölüm: Sulama Sayacı (Dairesel SVG) + Jeton Depo Hesaplayıcı + 3 Mini Sayaç -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
 
-                <!-- SOL (5 Sütun): Sulama Sayacı -->
-                <div id="card-treeWater" class="lg:col-span-5 bg-slate-950/85 border border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col justify-between transition-all duration-300">
+                <!-- SOL (5 Sütun): Bitki Sulama Sayacı -->
+                <div id="card-treeWater" class="lg:col-span-5 border rounded-2xl p-4 sm:p-5 flex flex-col justify-between transition-all duration-300 theme-inner">
                     <div>
-                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                        <div class="flex items-center justify-between gap-2 mb-2">
                             <div class="flex items-center gap-2.5">
                                 <span class="text-xl">💧</span>
                                 <div>
@@ -197,38 +313,40 @@
                                     <span id="tree-water-cycle-label" class="text-[11px] font-semibold text-teal-300">Seçili Aşama: 120 Dk</span>
                                 </div>
                             </div>
-                            <button onclick="createCalendarReminder('treeWater')" class="px-2.5 py-1 rounded-xl text-[11px] font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition active:scale-95" title="Telefon takvimine sulama alarmı ekle">
+                            <button onclick="createCalendarReminder('treeWater')" class="px-2.5 py-1 rounded-xl text-[11px] font-semibold bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700 transition active:scale-95" title="Telefon takvimine sulama alarmı ekle">
                                 📅 Hatırlatıcı
                             </button>
                         </div>
 
-                        <div id="badge-treeWater" class="min-h-[26px] mb-2 flex items-center justify-center">
-                            <span class="text-xs text-slate-400 bg-slate-800/70 px-3 py-0.5 rounded-full border border-slate-700/70">
-                                Hazır • 02:00:00
-                            </span>
+                        <div id="badge-treeWater" class="min-h-[26px] mb-2 flex items-center justify-center"></div>
+
+                        <!-- Dairesel SVG İlerleme Halkası + Dijital Gösterge -->
+                        <div class="relative flex items-center justify-center my-2 py-2">
+                            <svg class="w-44 h-44" viewBox="0 0 160 160">
+                                <circle cx="80" cy="80" r="68" fill="none" stroke="rgba(30,41,59,0.8)" stroke-width="9"></circle>
+                                <circle id="ring-treeWater" class="ring-progress" cx="80" cy="80" r="68" fill="none" stroke="#14b8a6" stroke-width="9" stroke-linecap="round" stroke-dasharray="427.25" stroke-dashoffset="0"></circle>
+                            </svg>
+                            <div class="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none">
+                                <div id="display-treeWater" class="font-mono text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+                                    02:00:00
+                                </div>
+                                <div id="eta-treeWater" class="text-[11px] text-slate-400 mt-1 font-medium">
+                                    Bitiş: --:--
+                                </div>
+                            </div>
                         </div>
 
-                        <div class="relative bg-slate-900 border border-slate-800 rounded-2xl p-4 text-center my-2 overflow-hidden">
-                            <div id="progress-treeWater" class="absolute bottom-0 left-0 h-1.5 bg-gradient-to-r from-teal-500 to-cyan-400 transition-all duration-300" style="width: 100%"></div>
-                            <div id="display-treeWater" class="font-mono text-3xl sm:text-4xl font-extrabold tracking-wider text-white">
-                                02:00:00
-                            </div>
-                            <div id="eta-treeWater" class="text-xs text-slate-400 mt-1.5 font-medium">
-                                Bitiş: --:--
-                            </div>
-                        </div>
-
-                        <div id="controls-treeWater" class="grid grid-cols-3 gap-2 mt-2.5"></div>
+                        <div id="controls-treeWater" class="grid grid-cols-3 gap-2 mt-2"></div>
                     </div>
 
-                    <!-- Manuel Süre Telafisi -->
+                    <!-- Tek Seferlik Manuel Süre Telafisi -->
                     <div class="mt-3.5 pt-3 border-t border-slate-800/80">
                         <div class="flex items-center justify-between mb-1">
                             <span class="text-[11px] font-semibold text-slate-300">⏱️ Sulama Kalan Dk Gir</span>
                             <span id="tree-water-return-hint" class="text-[10px] text-slate-400">Sonra 120 dk'ya döner</span>
                         </div>
                         <div class="flex items-center gap-2">
-                            <input type="number" id="custom-min-treeWater" min="1" max="999" placeholder="Kalan dk (örn: 75)" class="w-full bg-slate-900 border border-slate-700 focus:border-teal-500 rounded-xl px-3 py-1.5 text-xs text-white placeholder-slate-500 outline-none">
+                            <input type="number" id="custom-min-treeWater" min="1" max="999" placeholder="Kalan dk (örn: 75)" class="w-full bg-slate-900/90 border border-slate-700 focus:border-teal-500 rounded-xl px-3 py-1.5 text-xs text-white placeholder-slate-500 outline-none">
                             <button onclick="startCustomTimer('treeWater')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-teal-500/20 hover:bg-teal-500/30 text-teal-300 border border-teal-500/40 transition active:scale-95 shrink-0">
                                 Özel Başlat
                             </button>
@@ -236,16 +354,16 @@
                     </div>
                 </div>
 
-                <!-- SAĞ (7 Sütun): Jeton Kapasitesi Hesaplayıcı + İksirler + Bay D. Görevi -->
+                <!-- SAĞ (7 Sütun): Jeton Kapasite Hesaplayıcı + 3 Mini Güçlendirici Sayaç -->
                 <div class="lg:col-span-7 flex flex-col justify-between gap-4">
 
-                    <!-- Jeton Kapasitesi & Dolum Süresi Hesaplayıcı -->
-                    <div class="bg-slate-950/85 border border-slate-800 rounded-2xl p-4 space-y-3">
+                    <!-- Jeton Depo & Dolum Hesaplayıcı -->
+                    <div class="border rounded-2xl p-4 space-y-3 theme-inner">
                         <div class="flex flex-wrap items-center justify-between gap-2">
-                            <div class="flex items-center gap-2">
-                                <span class="text-lg">🪙</span>
+                            <div class="flex items-center gap-2.5">
+                                <span class="text-xl">🪙</span>
                                 <div>
-                                    <h3 class="text-sm font-bold text-white">Jeton Depo & Dolum Hesaplayıcı</h3>
+                                    <h3 class="text-sm font-bold text-white">Jeton Depo & Tam Dolum Hesaplayıcı</h3>
                                     <p id="tree-rate-info" class="text-[11px] text-slate-400">Üretim: 15 jeton / 30 dk • Kapasite: 180 jeton</p>
                                 </div>
                             </div>
@@ -255,7 +373,12 @@
                             </span>
                         </div>
 
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                        <!-- Doluluk İlerleme Çubuğu -->
+                        <div class="w-full h-2 bg-slate-800/90 rounded-full overflow-hidden">
+                            <div id="tree-token-bar" class="h-full bg-gradient-to-r from-teal-500 to-emerald-400 transition-all duration-300 rounded-full" style="width: 0%"></div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-0.5">
                             <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3">
                                 <div class="flex items-center justify-between mb-1.5">
                                     <label for="tree-current-tokens" class="text-[11px] font-semibold text-slate-300">Mevcut Biriken Jeton:</label>
@@ -283,7 +406,7 @@
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
 
                         <!-- 1. Gece İksiri (120 dk / 2 saat) -->
-                        <div id="card-nightElixir" class="bg-slate-950/85 border border-slate-800 rounded-2xl p-3.5 flex flex-col justify-between transition-all">
+                        <div id="card-nightElixir" class="border rounded-2xl p-3.5 flex flex-col justify-between transition-all theme-inner">
                             <div>
                                 <div class="flex items-center justify-between gap-1 mb-1">
                                     <span class="text-xs font-bold text-purple-300">🧪 Gece İksiri</span>
@@ -304,7 +427,7 @@
                         </div>
 
                         <!-- 2. Anka Damlaları (300 dk / 5 saat) -->
-                        <div id="card-phoenixDrops" class="bg-slate-950/85 border border-slate-800 rounded-2xl p-3.5 flex flex-col justify-between transition-all">
+                        <div id="card-phoenixDrops" class="border rounded-2xl p-3.5 flex flex-col justify-between transition-all theme-inner">
                             <div>
                                 <div class="flex items-center justify-between gap-1 mb-1">
                                     <span class="text-xs font-bold text-amber-300">🔥 Anka Damlaları</span>
@@ -325,7 +448,7 @@
                         </div>
 
                         <!-- 3. Bay D. Görevi (480 dk / 8 saat) -->
-                        <div id="card-mrDQuest" class="bg-slate-950/85 border border-slate-800 rounded-2xl p-3.5 flex flex-col justify-between transition-all">
+                        <div id="card-mrDQuest" class="border rounded-2xl p-3.5 flex flex-col justify-between transition-all theme-inner">
                             <div>
                                 <div class="flex items-center justify-between gap-1 mb-1">
                                     <span class="text-xs font-bold text-sky-300">🎩 Bay D. Görevi</span>
@@ -349,17 +472,16 @@
                 </div>
             </div>
         </section>
-        <!-- ===================================================================== -->
-        <!-- ETKİNLİK MODÜLÜ BİTİŞİ                                                -->
-        <!-- ===================================================================== -->
 
-        <!-- BÖLÜM 1: ÜÇ BAĞIMSIZ SAYAÇ (AVLU, BAHÇE, AŞÇI) -->
+        <!-- ===================================================================== -->
+        <!-- 2. KALICI ANA SAYAÇLAR BÖLÜMÜ (AVLU, BAHÇE, AŞÇI)                     -->
+        <!-- ===================================================================== -->
         <section class="grid grid-cols-1 lg:grid-cols-3 gap-5">
 
             <!-- KART 1: AVLU (Standart 30 Dk) -->
-            <div id="card-courtyard" class="bg-slate-900/85 backdrop-blur-xl border border-slate-800 rounded-3xl p-5 shadow-xl flex flex-col justify-between transition-all duration-300">
+            <div id="card-courtyard" class="backdrop-blur-2xl border rounded-3xl p-5 shadow-xl flex flex-col justify-between transition-all duration-300 theme-card">
                 <div>
-                    <div class="flex items-center justify-between gap-2 mb-3">
+                    <div class="flex items-center justify-between gap-2 mb-2.5">
                         <div class="flex items-center gap-3">
                             <div class="w-11 h-11 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-2xl shrink-0">
                                 🍂
@@ -369,24 +491,25 @@
                                 <span class="text-[11px] font-semibold text-amber-300">Standart Döngü: 30 Dk</span>
                             </div>
                         </div>
-                        <button onclick="createCalendarReminder('courtyard')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition active:scale-95" title="Tarayıcı kapansa bile bildirim gelmesi için telefon takvimine alarm ekle">
+                        <button onclick="createCalendarReminder('courtyard')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-semibold bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700 transition active:scale-95" title="Telefon takvimine alarm ekle">
                             📅 Hatırlatıcı
                         </button>
                     </div>
 
-                    <div id="badge-courtyard" class="min-h-[28px] mb-2 flex items-center justify-center">
-                        <span class="text-xs text-slate-400 bg-slate-800/70 px-3 py-1 rounded-full border border-slate-700/70">
-                            Hazır • 30:00
-                        </span>
-                    </div>
+                    <div id="badge-courtyard" class="min-h-[28px] mb-2 flex items-center justify-center"></div>
 
-                    <div class="relative bg-slate-950 border border-slate-800/90 rounded-2xl p-5 text-center my-2 overflow-hidden">
-                        <div id="progress-courtyard" class="absolute bottom-0 left-0 h-1.5 bg-gradient-to-r from-amber-500 to-yellow-400 transition-all duration-300" style="width: 100%"></div>
-                        <div id="display-courtyard" class="font-mono text-4xl sm:text-5xl font-extrabold tracking-wider text-white">
-                            30:00
-                        </div>
-                        <div id="eta-courtyard" class="text-xs text-slate-400 mt-2 font-medium">
-                            Bitiş: --:--
+                    <div class="relative flex items-center justify-center my-2 py-2 rounded-2xl border theme-inner">
+                        <svg class="w-44 h-44" viewBox="0 0 160 160">
+                            <circle cx="80" cy="80" r="68" fill="none" stroke="rgba(30,41,59,0.8)" stroke-width="9"></circle>
+                            <circle id="ring-courtyard" class="ring-progress" cx="80" cy="80" r="68" fill="none" stroke="#f59e0b" stroke-width="9" stroke-linecap="round" stroke-dasharray="427.25" stroke-dashoffset="0"></circle>
+                        </svg>
+                        <div class="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none">
+                            <div id="display-courtyard" class="font-mono text-3xl font-extrabold tracking-tight text-white">
+                                30:00
+                            </div>
+                            <div id="eta-courtyard" class="text-[11px] text-slate-400 mt-1 font-medium">
+                                Bitiş: --:--
+                            </div>
                         </div>
                     </div>
 
@@ -400,7 +523,7 @@
                         <span class="text-[10px] text-slate-400">Sonra 30 dk'ya döner</span>
                     </div>
                     <div class="flex items-center gap-2">
-                        <input type="number" id="custom-min-courtyard" min="1" max="999" placeholder="Kalan dk (örn: 20)" class="w-full bg-slate-950 border border-slate-700 focus:border-amber-500 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 outline-none">
+                        <input type="number" id="custom-min-courtyard" min="1" max="999" placeholder="Kalan dk (örn: 20)" class="w-full bg-slate-950/90 border border-slate-700 focus:border-amber-500 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 outline-none">
                         <button onclick="startCustomTimer('courtyard')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 transition active:scale-95 shrink-0">
                             Özel Başlat
                         </button>
@@ -409,9 +532,9 @@
             </div>
 
             <!-- KART 2: BAHÇE (Standart 60 Dk) -->
-            <div id="card-garden" class="bg-slate-900/85 backdrop-blur-xl border border-slate-800 rounded-3xl p-5 shadow-xl flex flex-col justify-between transition-all duration-300">
+            <div id="card-garden" class="backdrop-blur-2xl border rounded-3xl p-5 shadow-xl flex flex-col justify-between transition-all duration-300 theme-card">
                 <div>
-                    <div class="flex items-center justify-between gap-2 mb-3">
+                    <div class="flex items-center justify-between gap-2 mb-2.5">
                         <div class="flex items-center gap-3">
                             <div class="w-11 h-11 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-2xl shrink-0">
                                 🌻
@@ -421,24 +544,25 @@
                                 <span class="text-[11px] font-semibold text-emerald-300">Standart Döngü: 60 Dk</span>
                             </div>
                         </div>
-                        <button onclick="createCalendarReminder('garden')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition active:scale-95" title="Tarayıcı kapansa bile bildirim gelmesi için telefon takvimine alarm ekle">
+                        <button onclick="createCalendarReminder('garden')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-semibold bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700 transition active:scale-95" title="Telefon takvimine alarm ekle">
                             📅 Hatırlatıcı
                         </button>
                     </div>
 
-                    <div id="badge-garden" class="min-h-[28px] mb-2 flex items-center justify-center">
-                        <span class="text-xs text-slate-400 bg-slate-800/70 px-3 py-1 rounded-full border border-slate-700/70">
-                            Hazır • 60:00
-                        </span>
-                    </div>
+                    <div id="badge-garden" class="min-h-[28px] mb-2 flex items-center justify-center"></div>
 
-                    <div class="relative bg-slate-950 border border-slate-800/90 rounded-2xl p-5 text-center my-2 overflow-hidden">
-                        <div id="progress-garden" class="absolute bottom-0 left-0 h-1.5 bg-gradient-to-r from-emerald-500 to-teal-400 transition-all duration-300" style="width: 100%"></div>
-                        <div id="display-garden" class="font-mono text-4xl sm:text-5xl font-extrabold tracking-wider text-white">
-                            60:00
-                        </div>
-                        <div id="eta-garden" class="text-xs text-slate-400 mt-2 font-medium">
-                            Bitiş: --:--
+                    <div class="relative flex items-center justify-center my-2 py-2 rounded-2xl border theme-inner">
+                        <svg class="w-44 h-44" viewBox="0 0 160 160">
+                            <circle cx="80" cy="80" r="68" fill="none" stroke="rgba(30,41,59,0.8)" stroke-width="9"></circle>
+                            <circle id="ring-garden" class="ring-progress" cx="80" cy="80" r="68" fill="none" stroke="#10b981" stroke-width="9" stroke-linecap="round" stroke-dasharray="427.25" stroke-dashoffset="0"></circle>
+                        </svg>
+                        <div class="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none">
+                            <div id="display-garden" class="font-mono text-3xl font-extrabold tracking-tight text-white">
+                                60:00
+                            </div>
+                            <div id="eta-garden" class="text-[11px] text-slate-400 mt-1 font-medium">
+                                Bitiş: --:--
+                            </div>
                         </div>
                     </div>
 
@@ -452,7 +576,7 @@
                         <span class="text-[10px] text-slate-400">Sonra 60 dk'ya döner</span>
                     </div>
                     <div class="flex items-center gap-2">
-                        <input type="number" id="custom-min-garden" min="1" max="999" placeholder="Kalan dk (örn: 40)" class="w-full bg-slate-950 border border-slate-700 focus:border-emerald-500 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 outline-none">
+                        <input type="number" id="custom-min-garden" min="1" max="999" placeholder="Kalan dk (örn: 40)" class="w-full bg-slate-950/90 border border-slate-700 focus:border-emerald-500 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 outline-none">
                         <button onclick="startCustomTimer('garden')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 transition active:scale-95 shrink-0">
                             Özel Başlat
                         </button>
@@ -461,9 +585,9 @@
             </div>
 
             <!-- KART 3: AŞÇI (Standart 60 Dk) -->
-            <div id="card-chef" class="bg-slate-900/85 backdrop-blur-xl border border-slate-800 rounded-3xl p-5 shadow-xl flex flex-col justify-between transition-all duration-300">
+            <div id="card-chef" class="backdrop-blur-2xl border rounded-3xl p-5 shadow-xl flex flex-col justify-between transition-all duration-300 theme-card">
                 <div>
-                    <div class="flex items-center justify-between gap-2 mb-3">
+                    <div class="flex items-center justify-between gap-2 mb-2.5">
                         <div class="flex items-center gap-3">
                             <div class="w-11 h-11 rounded-2xl bg-orange-500/15 border border-orange-500/30 flex items-center justify-center text-2xl shrink-0">
                                 👨‍🍳
@@ -473,24 +597,25 @@
                                 <span class="text-[11px] font-semibold text-orange-300">Standart Döngü: 60 Dk</span>
                             </div>
                         </div>
-                        <button onclick="createCalendarReminder('chef')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition active:scale-95" title="Tarayıcı kapansa bile bildirim gelmesi için telefon takvimine alarm ekle">
+                        <button onclick="createCalendarReminder('chef')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-semibold bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700 transition active:scale-95" title="Telefon takvimine alarm ekle">
                             📅 Hatırlatıcı
                         </button>
                     </div>
 
-                    <div id="badge-chef" class="min-h-[28px] mb-2 flex items-center justify-center">
-                        <span class="text-xs text-slate-400 bg-slate-800/70 px-3 py-1 rounded-full border border-slate-700/70">
-                            Hazır • 60:00
-                        </span>
-                    </div>
+                    <div id="badge-chef" class="min-h-[28px] mb-2 flex items-center justify-center"></div>
 
-                    <div class="relative bg-slate-950 border border-slate-800/90 rounded-2xl p-5 text-center my-2 overflow-hidden">
-                        <div id="progress-chef" class="absolute bottom-0 left-0 h-1.5 bg-gradient-to-r from-orange-500 to-amber-400 transition-all duration-300" style="width: 100%"></div>
-                        <div id="display-chef" class="font-mono text-4xl sm:text-5xl font-extrabold tracking-wider text-white">
-                            60:00
-                        </div>
-                        <div id="eta-chef" class="text-xs text-slate-400 mt-2 font-medium">
-                            Bitiş: --:--
+                    <div class="relative flex items-center justify-center my-2 py-2 rounded-2xl border theme-inner">
+                        <svg class="w-44 h-44" viewBox="0 0 160 160">
+                            <circle cx="80" cy="80" r="68" fill="none" stroke="rgba(30,41,59,0.8)" stroke-width="9"></circle>
+                            <circle id="ring-chef" class="ring-progress" cx="80" cy="80" r="68" fill="none" stroke="#f97316" stroke-width="9" stroke-linecap="round" stroke-dasharray="427.25" stroke-dashoffset="0"></circle>
+                        </svg>
+                        <div class="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none">
+                            <div id="display-chef" class="font-mono text-3xl font-extrabold tracking-tight text-white">
+                                60:00
+                            </div>
+                            <div id="eta-chef" class="text-[11px] text-slate-400 mt-1 font-medium">
+                                Bitiş: --:--
+                            </div>
                         </div>
                     </div>
 
@@ -504,7 +629,7 @@
                         <span class="text-[10px] text-slate-400">Sonra 60 dk'ya döner</span>
                     </div>
                     <div class="flex items-center gap-2">
-                        <input type="number" id="custom-min-chef" min="1" max="999" placeholder="Kalan dk (örn: 25)" class="w-full bg-slate-950 border border-slate-700 focus:border-orange-500 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 outline-none">
+                        <input type="number" id="custom-min-chef" min="1" max="999" placeholder="Kalan dk (örn: 25)" class="w-full bg-slate-950/90 border border-slate-700 focus:border-orange-500 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 outline-none">
                         <button onclick="startCustomTimer('chef')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-orange-500/20 hover:bg-orange-500/30 text-orange-300 border border-orange-500/40 transition active:scale-95 shrink-0">
                             Özel Başlat
                         </button>
@@ -514,67 +639,68 @@
 
         </section>
 
-        <!-- BÖLÜM 2: GÜNLÜK AKTİFLİK TAKİBİ (440 HEDEFİ) & ALTIN/TAKAS NOTLARI -->
-        <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- ===================================================================== -->
+        <!-- 3. KALICI ALT MODÜLLER: AKTİFLİK, ALTIN NOTLARI & EVCİL HAYVAN UYKUSU -->
+        <!-- ===================================================================== -->
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
-            <!-- MODÜL 1: GÜNLÜK AKTİFLİK TAKİBİ -->
-            <div class="bg-slate-900/85 backdrop-blur-xl border border-slate-800 rounded-3xl p-5 sm:p-6 shadow-xl flex flex-col justify-between">
+            <!-- MODÜL 1: GÜNLÜK AKTİFLİK TAKİBİ (440 HEDEFİ + 21:00 SIFIRLAMA) -->
+            <div class="backdrop-blur-2xl border rounded-3xl p-5 sm:p-6 shadow-xl flex flex-col justify-between theme-card">
                 <div>
                     <div class="flex items-center justify-between gap-2 mb-4">
                         <div class="flex items-center gap-3">
-                            <div class="w-11 h-11 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-2xl">
+                            <div class="w-11 h-11 rounded-2xl border flex items-center justify-center text-2xl theme-accent-soft">
                                 🎯
                             </div>
                             <div>
-                                <h3 class="font-bold text-white text-base sm:text-lg">Günlük Aktiflik Takibi</h3>
-                                <p class="text-xs text-slate-400">Hedef: <strong class="text-amber-300">440 Puan</strong> • Her gün <strong class="text-slate-200">21:00</strong>'de sıfırlanır</p>
+                                <h3 class="font-bold text-white text-base sm:text-lg">Günlük Aktiflik</h3>
+                                <p class="text-xs text-slate-400">Hedef: <strong class="theme-accent-text">440</strong> • <strong class="text-slate-200">21:00</strong> sıfırlama</p>
                             </div>
                         </div>
-                        <button onclick="resetActivity(true)" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition active:scale-95">
+                        <button onclick="resetActivity(true)" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700 transition active:scale-95">
                             Sıfırla
                         </button>
                     </div>
 
-                    <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-4 space-y-3">
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div class="border rounded-2xl p-4 space-y-3 theme-inner">
+                        <div class="flex items-center justify-between gap-2">
                             <label for="activity-input" class="text-xs font-semibold text-slate-300">
-                                Mevcut Aktiflik Puanın:
+                                Mevcut Puanın:
                             </label>
                             <div class="flex items-center gap-2">
-                                <input type="number" id="activity-input" min="0" max="9999" value="0" oninput="updateActivityFromInput()" class="w-28 bg-slate-900 border border-slate-700 focus:border-amber-500 rounded-xl px-3 py-1.5 text-right font-mono font-bold text-base text-white outline-none">
+                                <input type="number" id="activity-input" min="0" max="9999" value="0" oninput="updateActivityFromInput()" class="w-24 bg-slate-900 border border-slate-700 focus:border-amber-500 rounded-xl px-3 py-1.5 text-right font-mono font-bold text-base text-white outline-none">
                                 <span class="text-xs font-mono text-slate-400">/ 440</span>
                             </div>
                         </div>
 
-                        <div class="flex flex-wrap items-center gap-2 pt-1">
-                            <span class="text-[11px] text-slate-400 mr-1">Hızlı Ekle:</span>
-                            <button onclick="addActivityPoints(10)" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-800 hover:bg-amber-500/20 hover:text-amber-300 border border-slate-700 transition active:scale-95">+10</button>
-                            <button onclick="addActivityPoints(25)" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-800 hover:bg-amber-500/20 hover:text-amber-300 border border-slate-700 transition active:scale-95">+25</button>
-                            <button onclick="addActivityPoints(50)" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-800 hover:bg-amber-500/20 hover:text-amber-300 border border-slate-700 transition active:scale-95">+50</button>
-                            <button onclick="addActivityPoints(100)" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-800 hover:bg-amber-500/20 hover:text-amber-300 border border-slate-700 transition active:scale-95">+100</button>
+                        <div class="grid grid-cols-4 gap-1.5 pt-1">
+                            <button onclick="addActivityPoints(10)" class="py-1.5 rounded-lg text-xs font-bold bg-slate-800/90 hover:bg-slate-700 border border-slate-700 theme-accent-text transition active:scale-95">+10</button>
+                            <button onclick="addActivityPoints(25)" class="py-1.5 rounded-lg text-xs font-bold bg-slate-800/90 hover:bg-slate-700 border border-slate-700 theme-accent-text transition active:scale-95">+25</button>
+                            <button onclick="addActivityPoints(50)" class="py-1.5 rounded-lg text-xs font-bold bg-slate-800/90 hover:bg-slate-700 border border-slate-700 theme-accent-text transition active:scale-95">+50</button>
+                            <button onclick="addActivityPoints(100)" class="py-1.5 rounded-lg text-xs font-bold bg-slate-800/90 hover:bg-slate-700 border border-slate-700 theme-accent-text transition active:scale-95">+100</button>
                         </div>
                     </div>
                 </div>
 
-                <div class="mt-4 bg-slate-950/90 border border-slate-800 rounded-2xl p-4 space-y-2.5">
+                <div class="mt-4 border rounded-2xl p-4 space-y-2.5 theme-inner">
                     <div class="flex items-center justify-between text-xs">
-                        <span id="activity-status-label" class="font-bold text-amber-300">Kalan Puan: 440</span>
+                        <span id="activity-status-label" class="font-bold theme-accent-text">Kalan Puan: 440</span>
                         <span id="activity-percent-label" class="font-mono font-bold text-slate-300">%0</span>
                     </div>
 
                     <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden">
-                        <div id="activity-progress-bar" class="h-full bg-gradient-to-r from-amber-500 to-yellow-400 transition-all duration-300 rounded-full" style="width: 0%"></div>
+                        <div id="activity-progress-bar" class="h-full theme-accent-btn transition-all duration-300 rounded-full" style="width: 0%"></div>
                     </div>
 
                     <div class="flex items-center justify-between text-[11px] text-slate-400 pt-0.5">
-                        <span>Otomatik sıfırlama saati: 21:00</span>
+                        <span>Otomatik sıfırlama: 21:00</span>
                         <span id="activity-reset-countdown" class="font-mono text-slate-300">--:--:--</span>
                     </div>
                 </div>
             </div>
 
             <!-- MODÜL 2: ALTIN, TAKAS VE HESAP NOTLARI -->
-            <div class="bg-slate-900/85 backdrop-blur-xl border border-slate-800 rounded-3xl p-5 sm:p-6 shadow-xl flex flex-col justify-between">
+            <div class="backdrop-blur-2xl border rounded-3xl p-5 sm:p-6 shadow-xl flex flex-col justify-between theme-card">
                 <div>
                     <div class="flex items-center justify-between gap-2 mb-3">
                         <div class="flex items-center gap-3">
@@ -582,25 +708,78 @@
                                 💰
                             </div>
                             <div>
-                                <h3 class="font-bold text-white text-base sm:text-lg">Altın, Takas ve Hesap Notları</h3>
-                                <p class="text-xs text-slate-400">Altın birikimi, takas listesi ve hesap notların</p>
+                                <h3 class="font-bold text-white text-base sm:text-lg">Altın & Takas Notları</h3>
+                                <p class="text-xs text-slate-400">Altın birikimi ve hesap notların</p>
                             </div>
                         </div>
 
                         <div class="flex items-center gap-2">
                             <span id="notes-saved-badge" class="text-[11px] font-semibold text-emerald-400 opacity-0 transition-opacity">Kaydedildi ✓</span>
-                            <button onclick="insertTimestamp()" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 transition active:scale-95" title="Notun sonuna şu anki saati ekle">
-                                + Saat Ekle
+                            <button onclick="insertTimestamp()" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-800/90 hover:bg-slate-700 theme-accent-text border border-slate-700 transition active:scale-95" title="Notun sonuna şu anki saati ekle">
+                                + Saat
                             </button>
                         </div>
                     </div>
 
-                    <textarea id="player-notes" oninput="saveNotes()" rows="6" placeholder="Örn:&#10;- Mevcut altın: 120 Altın&#10;- Takas edilecek eşyalar ve anlaşmalar&#10;- Günlük altın hedefi ve hesap notları..." class="w-full bg-slate-950 border border-slate-700 focus:border-amber-500 rounded-2xl p-3.5 text-xs sm:text-sm text-slate-200 placeholder-slate-500 outline-none resize-none leading-relaxed"></textarea>
+                    <textarea id="player-notes" oninput="saveNotes()" rows="7" placeholder="Örn:&#10;- Mevcut altın: 120 Altın&#10;- Takas edilecek eşyalar ve anlaşmalar&#10;- Günlük altın hedefi ve hesap notları..." class="w-full border border-slate-700/80 focus:border-amber-500 rounded-2xl p-3.5 text-xs sm:text-sm text-slate-200 placeholder-slate-500 outline-none resize-none leading-relaxed theme-inner"></textarea>
                 </div>
 
                 <div class="mt-3 flex items-center justify-between text-xs text-slate-400">
-                    <span id="notes-char-count">0 karakter • Otomatik kaydedilir</span>
-                    <button onclick="clearNotes()" class="text-rose-400 hover:text-rose-300 font-medium transition">Notları Temizle</button>
+                    <span id="notes-char-count">0 karakter • Otomatik kayıt</span>
+                    <button onclick="clearNotes()" class="text-rose-400 hover:text-rose-300 font-medium transition">Temizle</button>
+                </div>
+            </div>
+
+            <!-- MODÜL 3: EVCİL HAYVAN UYKU / DİNLENME SAYACI (SABİT KALICI - 2 SA 45 DK / 165 DK) -->
+            <div id="card-petSleep" class="backdrop-blur-2xl border rounded-3xl p-5 sm:p-6 shadow-xl flex flex-col justify-between transition-all duration-300 theme-card">
+                <div>
+                    <div class="flex items-center justify-between gap-2 mb-2.5">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-2xl bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center text-2xl shrink-0">
+                                🐾
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-white text-base sm:text-lg">Evcil Hayvan Uykusu</h3>
+                                <span class="text-[11px] font-semibold text-indigo-300">Standart: 2 Sa 45 Dk (165 Dk)</span>
+                            </div>
+                        </div>
+                        <button onclick="createCalendarReminder('petSleep')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-semibold bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700 transition active:scale-95" title="Evcil hayvan uyanma saati için telefon takvimine alarm ekle">
+                            📅 Hatırlatıcı
+                        </button>
+                    </div>
+
+                    <div id="badge-petSleep" class="min-h-[28px] mb-2 flex items-center justify-center"></div>
+
+                    <div class="relative flex items-center justify-center my-2 py-2 rounded-2xl border theme-inner">
+                        <svg class="w-44 h-44" viewBox="0 0 160 160">
+                            <circle cx="80" cy="80" r="68" fill="none" stroke="rgba(30,41,59,0.8)" stroke-width="9"></circle>
+                            <circle id="ring-petSleep" class="ring-progress" cx="80" cy="80" r="68" fill="none" stroke="#818cf8" stroke-width="9" stroke-linecap="round" stroke-dasharray="427.25" stroke-dashoffset="0"></circle>
+                        </svg>
+                        <div class="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none">
+                            <div id="display-petSleep" class="font-mono text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+                                02:45:00
+                            </div>
+                            <div id="eta-petSleep" class="text-[11px] text-slate-400 mt-1 font-medium">
+                                Uyanma Saati: --:--
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="controls-petSleep" class="grid grid-cols-3 gap-2 mt-3"></div>
+                </div>
+
+                <!-- Tek Seferlik Manuel Süre Telafisi -->
+                <div class="mt-4 pt-3.5 border-t border-slate-800/80">
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="text-[11px] font-semibold text-slate-300">⏱️ Kalan Süre Telafisi</span>
+                        <span class="text-[10px] text-slate-400">Sonra 165 dk'ya döner</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <input type="number" id="custom-min-petSleep" min="1" max="999" placeholder="Kalan dk (örn: 90)" class="w-full bg-slate-950/90 border border-slate-700 focus:border-indigo-500 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 outline-none">
+                        <button onclick="startCustomTimer('petSleep')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300 border border-indigo-500/40 transition active:scale-95 shrink-0">
+                            Özel Başlat
+                        </button>
+                    </div>
                 </div>
             </div>
 
@@ -608,20 +787,21 @@
 
     </main>
 
-    <!-- Sade Alt Bilgi -->
-    <footer class="relative z-10 border-t border-slate-800/80 bg-slate-900/50 py-3.5 px-4 mt-6">
-        <div class="max-w-6xl mx-auto flex items-center justify-between text-xs text-slate-500">
-            <span>Avataria Asistan</span>
-            <span>Avlu • Bahçe • Aşçı • Aktiflik</span>
+    <!-- Alt Bilgi -->
+    <footer class="relative z-10 border-t py-3.5 px-4 mt-6 theme-card">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+            <span>Avataria Asistan • Komuta Merkezi</span>
+            <span>Avlu • Bahçe • Aşçı • Aktiflik • Evcil Hayvan • Ağaç Etkinliği</span>
         </div>
     </footer>
 
     <!-- JAVASCRIPT UYGULAMA MANTIĞI -->
     <script>
         // ==========================================
-        // 1. AĞAÇ ETKİNLİĞİ SABİTLERİ & STANDART SÜRELER
+        // 1. SABİTLER, TEMALAR & VERİ YAPISI
         // ==========================================
         const BASE_TITLE = 'Avataria Asistan';
+        const RING_CIRCUMFERENCE = 2 * Math.PI * 68; // ~427.25
 
         const TREE_STAGES = [
             { id: 0, name: 'Tohum',  emoji: '🌰', tokensPer30: 15, maxTokens: 180,  waterMin: 120, note: 'Başlangıç aşaması' },
@@ -631,20 +811,21 @@
             { id: 4, name: 'Ağaç',   emoji: '🌳', tokensPer30: 75, maxTokens: 1125, waterMin: 180, note: '3. dilek slotu açık' }
         ];
 
-        const ALL_TIMER_KEYS = ['courtyard', 'garden', 'chef', 'treeWater', 'nightElixir', 'phoenixDrops', 'mrDQuest'];
+        const ALL_TIMER_KEYS = ['courtyard', 'garden', 'chef', 'petSleep', 'treeWater', 'nightElixir', 'phoenixDrops', 'mrDQuest'];
 
         const TIMER_META = {
-            courtyard:    { name: 'Avlu Temizleme',    shortName: 'Avlu',         stdMin: 30,  emoji: '🍂', isMini: false },
-            garden:       { name: 'Bahçe Bakımı',      shortName: 'Bahçe',        stdMin: 60,  emoji: '🌻', isMini: false },
-            chef:         { name: 'Aşçı Süresi',       shortName: 'Aşçı',         stdMin: 60,  emoji: '👨‍🍳', isMini: false },
-            treeWater:    { name: 'Ağaç Sulama',       shortName: 'Sulama',       stdMin: 120, emoji: '💧', isMini: false },
-            nightElixir:  { name: 'Gece İksiri (2x)',  shortName: 'Gece İksiri',  stdMin: 120, emoji: '🧪', isMini: true  },
-            phoenixDrops: { name: 'Anka Damlaları',    shortName: 'Anka',         stdMin: 300, emoji: '🔥', isMini: true  },
-            mrDQuest:     { name: 'Bay D. Görevi',     shortName: 'Bay D.',       stdMin: 480, emoji: '🎩', isMini: true  }
+            courtyard:    { name: 'Avlu Temizleme',      shortName: 'Avlu',         stdMin: 30,  emoji: '🍂', isMini: false },
+            garden:       { name: 'Bahçe Bakımı',        shortName: 'Bahçe',        stdMin: 60,  emoji: '🌻', isMini: false },
+            chef:         { name: 'Aşçı Süresi',         shortName: 'Aşçı',         stdMin: 60,  emoji: '👨‍🍳', isMini: false },
+            petSleep:     { name: 'Evcil Hayvan Uykusu', shortName: 'Evcil Hayvan', stdMin: 165, emoji: '🐾', isMini: false },
+            treeWater:    { name: 'Ağaç Sulama',         shortName: 'Sulama',       stdMin: 120, emoji: '💧', isMini: false },
+            nightElixir:  { name: 'Gece İksiri (2x)',    shortName: 'Gece İksiri',  stdMin: 120, emoji: '🧪', isMini: true  },
+            phoenixDrops: { name: 'Anka Damlaları',      shortName: 'Anka',         stdMin: 300, emoji: '🔥', isMini: true  },
+            mrDQuest:     { name: 'Bay D. Görevi',       shortName: 'Bay D.',       stdMin: 480, emoji: '🎩', isMini: true  }
         };
 
         const ACTIVITY_TARGET = 440;
-        const STORAGE_KEY = 'avataria_asistan_v6';
+        const STORAGE_KEY = 'avataria_asistan_pro_v8';
 
         function createDefaultTimerState(defaultSec) {
             return {
@@ -657,6 +838,7 @@
         }
 
         let state = {
+            theme: 'obsidian',
             soundEnabled: true,
             notificationsEnabled: false,
             treeStageIndex: 0,
@@ -665,6 +847,7 @@
                 courtyard:    createDefaultTimerState(30 * 60),
                 garden:       createDefaultTimerState(60 * 60),
                 chef:         createDefaultTimerState(60 * 60),
+                petSleep:     createDefaultTimerState(165 * 60),
                 treeWater:    createDefaultTimerState(120 * 60),
                 nightElixir:  createDefaultTimerState(120 * 60),
                 phoenixDrops: createDefaultTimerState(300 * 60),
@@ -685,10 +868,11 @@
 
         function loadState() {
             try {
-                const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('avataria_asistan_v5');
+                const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('avataria_asistan_v7') || localStorage.getItem('avataria_asistan_v6');
                 if (!raw) return;
                 const parsed = JSON.parse(raw);
 
+                if (typeof parsed.theme === 'string') state.theme = parsed.theme;
                 if (typeof parsed.soundEnabled === 'boolean') state.soundEnabled = parsed.soundEnabled;
                 if (typeof parsed.notificationsEnabled === 'boolean') {
                     state.notificationsEnabled = parsed.notificationsEnabled;
@@ -731,7 +915,28 @@
         }
 
         // ==========================================
-        // 2. GERÇEK HTML5 SES MOTORU & MP3 ÇALAR BİLDİRİMİ (MEDIA SESSION)
+        // 2. TEMA YÖNETİMİ
+        // ==========================================
+        function setTheme(themeName) {
+            state.theme = themeName;
+            if (themeName === 'obsidian') {
+                document.documentElement.removeAttribute('data-theme');
+            } else {
+                document.documentElement.setAttribute('data-theme', themeName);
+            }
+
+            ['obsidian', 'emerald', 'sapphire', 'nebula'].forEach(t => {
+                const btn = document.getElementById(`theme-btn-${t}`);
+                if (btn) {
+                    btn.style.borderColor = (t === themeName) ? 'rgba(255,255,255,0.9)' : 'transparent';
+                }
+            });
+
+            saveState();
+        }
+
+        // ==========================================
+        // 3. HTML5 SES MOTORU & MEDIA SESSION BİLDİRİMİ
         // ==========================================
         let bgSilentAudio = null;
         let chimeAudio = null;
@@ -802,9 +1007,7 @@
                                 pauseTimer(activeMediaKey);
                             }
                         });
-                    } catch (e) {
-                        console.warn('MediaSession action handler desteklenmiyor:', e);
-                    }
+                    } catch (e) {}
                 }
             } catch (e) {
                 console.warn('Ses sistemi başlatılamadı:', e);
@@ -827,9 +1030,7 @@
                         });
                     }
                 }
-            } catch (e) {
-                console.warn('Ses kilidi açılamadı:', e);
-            }
+            } catch (e) {}
         }
 
         function playChime(isTest = false) {
@@ -840,16 +1041,12 @@
                     chimeAudio.muted = false;
                     chimeAudio.currentTime = 0;
                     const p = chimeAudio.play();
-                    if (p && p.catch) {
-                        p.catch(err => console.warn('Ses çalma engellendi:', err));
-                    }
+                    if (p && p.catch) p.catch(() => {});
                 }
                 if (isTest) {
-                    showToast('🔔 Bildirim sesi çalındı!', 'info');
+                    showToast('🔔 Kristal alarm sesi çalındı!', 'info');
                 }
-            } catch (e) {
-                console.warn('Ses çalınamadı:', e);
-            }
+            } catch (e) {}
         }
 
         function syncMediaSessionNotification() {
@@ -867,9 +1064,7 @@
                 });
 
                 if (!nearestKey) {
-                    if (bgSilentAudio && !bgSilentAudio.paused) {
-                        bgSilentAudio.pause();
-                    }
+                    if (bgSilentAudio && !bgSilentAudio.paused) bgSilentAudio.pause();
                     if ('mediaSession' in navigator) {
                         try { navigator.mediaSession.playbackState = 'none'; } catch (e) {}
                     }
@@ -923,9 +1118,7 @@
                         }
                     }
                 }
-            } catch (e) {
-                console.warn('MediaSession güncellenemedi:', e);
-            }
+            } catch (e) {}
         }
 
         function toggleSound() {
@@ -943,7 +1136,7 @@
         }
 
         // ==========================================
-        // 3. AĞAÇ ETKİNLİĞİ AŞAMA & KAPASİTE HESAPLAMA
+        // 4. AĞAÇ ETKİNLİĞİ AŞAMA & KAPASİTE HESAPLAMA
         // ==========================================
         function selectTreeStage(idx) {
             if (!TREE_STAGES[idx]) return;
@@ -1024,6 +1217,12 @@
             document.getElementById('tree-rate-info').textContent =
                 `Üretim: ${effectivePer30} jeton / 30 dk • Kapasite: ${stage.maxTokens} jeton`;
 
+            const tokenBar = document.getElementById('tree-token-bar');
+            if (tokenBar) {
+                const fillPct = Math.min(100, Math.round((current / stage.maxTokens) * 100));
+                tokenBar.style.width = `${fillPct}%`;
+            }
+
             const multBadge = document.getElementById('tree-multiplier-badge');
             if (isDoubleActive) {
                 multBadge.textContent = '🧪 2x Gece İksiri Aktif';
@@ -1057,7 +1256,7 @@
         }
 
         // ==========================================
-        // 4. SERVICE WORKER & PWA KURULUM DESTEĞİ
+        // 5. SERVICE WORKER, PWA & BİLDİRİMLER
         // ==========================================
         let swRegistration = null;
         let deferredInstallPrompt = null;
@@ -1081,9 +1280,7 @@
                 const blob = new Blob([swCode], { type: 'application/javascript' });
                 const swUrl = URL.createObjectURL(blob);
                 swRegistration = await navigator.serviceWorker.register(swUrl);
-            } catch (e) {
-                console.warn('Service Worker bu ortamda devre dışı:', e);
-            }
+            } catch (e) {}
         }
 
         window.addEventListener('beforeinstallprompt', (e) => {
@@ -1109,9 +1306,6 @@
             deferredInstallPrompt = null;
         }
 
-        // ==========================================
-        // 5. SİSTEM BİLDİRİMİ AÇ / KAPAT ANAHTARI
-        // ==========================================
         function toggleNotifications() {
             if (typeof Notification === 'undefined') {
                 showToast('Tarayıcınız sistem bildirimlerini desteklemiyor.', 'warning');
@@ -1187,7 +1381,7 @@
                 state.notificationsEnabled = false;
                 icon.textContent = '🔕';
                 label.textContent = 'Bildirim Kapalı';
-                btn.className = 'flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 transition active:scale-95';
+                btn.className = 'flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-300 transition active:scale-95';
             }
         }
 
@@ -1208,11 +1402,7 @@
                     new Notification(title, options);
                 }
             } catch (e) {
-                try {
-                    new Notification(title, options);
-                } catch (err) {
-                    console.warn('Sistem bildirimi gönderilemedi:', err);
-                }
+                try { new Notification(title, options); } catch (err) {}
             }
         }
 
@@ -1262,11 +1452,11 @@
             URL.revokeObjectURL(url);
 
             const clockStr = targetTime.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
-            showToast(`📅 ${clockStr} için telefon takvim alarmı indirildi! Dosyaya dokunup "Kaydet" de.`, 'success');
+            showToast(`📅 ${clockStr} için takvim alarmı indirildi! Dosyaya dokunup "Kaydet" de.`, 'success');
         }
 
         // ==========================================
-        // 7. SAYAÇ KONTROL MANTIĞI
+        // 7. SAYAÇ KONTROL & RENDER MANTIĞI
         // ==========================================
         function getStdMinForKey(key) {
             if (key === 'treeWater') {
@@ -1294,6 +1484,7 @@
             saveState();
             renderTimer(key);
             if (key === 'nightElixir') renderTreeCapacityCalc();
+            updateSummaryStrip();
             updateDocumentTitle();
             syncMediaSessionNotification();
         }
@@ -1323,6 +1514,7 @@
             saveState();
             renderTimer(key);
             if (key === 'nightElixir') renderTreeCapacityCalc();
+            updateSummaryStrip();
             updateDocumentTitle();
             syncMediaSessionNotification();
             showToast(`${meta.emoji} ${meta.name}: ${mins} dk özel sayaç başlatıldı. Bitince ${stdMin} dk düzenine dönecek.`, 'info');
@@ -1340,6 +1532,7 @@
             saveState();
             renderTimer(key);
             if (key === 'nightElixir') renderTreeCapacityCalc();
+            updateSummaryStrip();
             updateDocumentTitle();
             syncMediaSessionNotification();
         }
@@ -1350,6 +1543,7 @@
             saveState();
             renderTimer(key);
             if (key === 'nightElixir') renderTreeCapacityCalc();
+            updateSummaryStrip();
             updateDocumentTitle();
             syncMediaSessionNotification();
         }
@@ -1377,6 +1571,7 @@
             saveState();
             renderTimer(key);
             if (key === 'nightElixir') renderTreeCapacityCalc();
+            updateSummaryStrip();
             updateDocumentTitle();
             syncMediaSessionNotification();
         }
@@ -1395,6 +1590,37 @@
         function formatClock(timestamp) {
             if (!timestamp) return '--:--';
             return new Date(timestamp).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        }
+
+        function updateSummaryStrip() {
+            const activeEl = document.getElementById('summary-active-count');
+            const nextEl = document.getElementById('summary-next-timer');
+            const actEl = document.getElementById('summary-activity-mini');
+
+            let runningCount = 0;
+            let nearestKey = null;
+            let minRem = Infinity;
+
+            ALL_TIMER_KEYS.forEach(k => {
+                const t = state.timers[k];
+                if (t.status === 'RUNNING') {
+                    runningCount++;
+                    if (t.remainingSec < minRem) {
+                        minRem = t.remainingSec;
+                        nearestKey = k;
+                    }
+                }
+            });
+
+            if (activeEl) activeEl.textContent = `${runningCount} / ${ALL_TIMER_KEYS.length}`;
+            if (nextEl) {
+                nextEl.textContent = nearestKey
+                    ? `${TIMER_META[nearestKey].shortName} (${formatMMSS(minRem)})`
+                    : 'Yok';
+            }
+            if (actEl) {
+                actEl.textContent = `${state.activityPoints || 0} / ${ACTIVITY_TARGET}`;
+            }
         }
 
         function updateDocumentTitle() {
@@ -1419,7 +1645,7 @@
                 const timeStr = formatMMSS(minRemaining);
                 document.title = `(${timeStr}) ${TIMER_META[nearestKey].shortName} - ${BASE_TITLE}`;
             } else {
-                document.title = `${BASE_TITLE} | Avlu, Bahçe & Aşçı Sayaç Paneli`;
+                document.title = `${BASE_TITLE} | Komuta Merkezi & Sayaç Paneli`;
             }
         }
 
@@ -1492,25 +1718,29 @@
                 return;
             }
 
+            // Ana Dairesel Halkalı Kartlar
             const badgeEl = document.getElementById(`badge-${key}`);
-            const progressEl = document.getElementById(`progress-${key}`);
-            const pct = t.totalSec > 0 ? Math.min(100, Math.max(0, (t.remainingSec / t.totalSec) * 100)) : 0;
-            if (progressEl) {
-                progressEl.style.width = `${t.status === 'IDLE' ? 100 : pct}%`;
+            const ringEl = document.getElementById(`ring-${key}`);
+            const ratio = t.totalSec > 0 ? Math.min(1, Math.max(0, t.remainingSec / t.totalSec)) : 0;
+
+            if (ringEl) {
+                const displayRatio = t.status === 'IDLE' ? 1 : (t.status === 'FINISHED' ? 0 : ratio);
+                ringEl.style.strokeDashoffset = RING_CIRCUMFERENCE * (1 - displayRatio);
             }
 
-            const fontSizeClass = key === 'treeWater' ? 'text-3xl sm:text-4xl' : 'text-4xl sm:text-5xl';
+            const fontSizeClass = (key === 'treeWater' || key === 'petSleep') ? 'text-2xl sm:text-3xl' : 'text-3xl';
+            const finishPrefix = key === 'petSleep' ? 'Uyanma' : 'Bitiş';
 
             if (t.status === 'IDLE') {
                 badgeEl.innerHTML = `<span class="text-xs text-slate-400 bg-slate-800/70 px-3 py-1 rounded-full border border-slate-700/70">Hazır • Standart ${stdMin} dk</span>`;
-                etaEl.textContent = 'Bitiş: --:--';
-                displayEl.className = `font-mono ${fontSizeClass} font-extrabold tracking-wider text-white`;
+                etaEl.textContent = `${finishPrefix}: --:--`;
+                displayEl.className = `font-mono ${fontSizeClass} font-extrabold tracking-tight text-white`;
 
                 controlsEl.innerHTML = `
-                    <button onclick="startStandardTimer('${key}')" class="col-span-2 py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-slate-950 shadow-lg shadow-amber-500/20 transition active:scale-95">
+                    <button onclick="startStandardTimer('${key}')" class="col-span-2 py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm theme-accent-btn text-slate-950 shadow-lg transition active:scale-95 hover:brightness-110">
                         ▶ Başlat (${stdMin} dk)
                     </button>
-                    <button onclick="resetTimer('${key}')" class="py-2.5 px-2 rounded-xl font-semibold text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition active:scale-95">
+                    <button onclick="resetTimer('${key}')" class="py-2.5 px-2 rounded-xl font-semibold text-xs bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700 transition active:scale-95">
                         Sıfırla
                     </button>
                 `;
@@ -1519,40 +1749,40 @@
                     ? `<span class="text-xs font-semibold text-amber-300 bg-amber-500/15 px-3 py-1 rounded-full border border-amber-500/35">⚡ Özel Süre • Bitince ${stdMin} dk'ya döner</span>`
                     : `<span class="text-xs font-semibold text-emerald-300 bg-emerald-500/15 px-3 py-1 rounded-full border border-emerald-500/35">⏳ Çalışıyor (${stdMin} dk döngüsü)</span>`;
 
-                etaEl.textContent = `Bitiş: ${formatClock(t.targetEndTime)}`;
-                displayEl.className = `font-mono ${fontSizeClass} font-extrabold tracking-wider text-white`;
+                etaEl.textContent = `${finishPrefix}: ${formatClock(t.targetEndTime)}`;
+                displayEl.className = `font-mono ${fontSizeClass} font-extrabold tracking-tight text-white`;
 
                 controlsEl.innerHTML = `
                     <button onclick="pauseTimer('${key}')" class="col-span-2 py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm bg-slate-700 hover:bg-slate-600 text-white border border-slate-600 transition active:scale-95">
                         ⏸ Duraklat
                     </button>
-                    <button onclick="resetTimer('${key}')" class="py-2.5 px-2 rounded-xl font-semibold text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition active:scale-95">
+                    <button onclick="resetTimer('${key}')" class="py-2.5 px-2 rounded-xl font-semibold text-xs bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700 transition active:scale-95">
                         Sıfırla
                     </button>
                 `;
             } else if (t.status === 'PAUSED') {
                 badgeEl.innerHTML = `<span class="text-xs font-semibold text-sky-300 bg-sky-500/15 px-3 py-1 rounded-full border border-sky-500/35">⏸ Duraklatıldı</span>`;
                 etaEl.textContent = 'Duraklatıldı';
-                displayEl.className = `font-mono ${fontSizeClass} font-extrabold tracking-wider text-slate-300`;
+                displayEl.className = `font-mono ${fontSizeClass} font-extrabold tracking-tight text-slate-300`;
 
                 controlsEl.innerHTML = `
                     <button onclick="startStandardTimer('${key}')" class="col-span-2 py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm bg-sky-500 hover:bg-sky-400 text-slate-950 transition active:scale-95">
                         ▶ Devam Et
                     </button>
-                    <button onclick="resetTimer('${key}')" class="py-2.5 px-2 rounded-xl font-semibold text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition active:scale-95">
+                    <button onclick="resetTimer('${key}')" class="py-2.5 px-2 rounded-xl font-semibold text-xs bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700 transition active:scale-95">
                         Sıfırla
                     </button>
                 `;
             } else if (t.status === 'FINISHED') {
                 badgeEl.innerHTML = `<span class="text-xs font-extrabold text-rose-300 bg-rose-500/25 px-3 py-1 rounded-full border border-rose-500/50 animate-bounce">🔔 SÜRE BİTTİ!</span>`;
-                etaEl.textContent = 'Oyunda görevi yapıp tekrar başlatın';
-                displayEl.className = `font-mono ${fontSizeClass} font-extrabold tracking-wider text-rose-400`;
+                etaEl.textContent = key === 'petSleep' ? 'Hayvan uyandı!' : 'Görev hazır!';
+                displayEl.className = `font-mono ${fontSizeClass} font-extrabold tracking-tight text-rose-400`;
 
                 controlsEl.innerHTML = `
                     <button onclick="startStandardTimer('${key}')" class="col-span-2 py-2.5 px-3 rounded-xl font-extrabold text-xs sm:text-sm bg-gradient-to-r from-rose-500 to-amber-500 hover:from-rose-400 hover:to-amber-400 text-slate-950 shadow-lg shadow-rose-500/25 transition active:scale-95">
                         🔄 Tekrar Başlat (${stdMin} dk)
                     </button>
-                    <button onclick="resetTimer('${key}')" class="py-2.5 px-2 rounded-xl font-semibold text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition active:scale-95">
+                    <button onclick="resetTimer('${key}')" class="py-2.5 px-2 rounded-xl font-semibold text-xs bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700 transition active:scale-95">
                         Sıfırla
                     </button>
                 `;
@@ -1596,6 +1826,7 @@
                 if (inputEl) inputEl.value = 0;
                 saveState();
                 renderActivity();
+                updateSummaryStrip();
                 if (notifyUser) {
                     showToast('🕘 Saat 21:00 oldu — Günlük aktiflik puanı otomatik sıfırlandı!', 'info');
                 }
@@ -1610,6 +1841,7 @@
             state.lastActivityCycleId = getActivityCycleId();
             saveState();
             renderActivity();
+            updateSummaryStrip();
         }
 
         function addActivityPoints(amount) {
@@ -1618,6 +1850,7 @@
             document.getElementById('activity-input').value = state.activityPoints;
             saveState();
             renderActivity();
+            updateSummaryStrip();
         }
 
         function resetActivity(manual = false) {
@@ -1626,6 +1859,7 @@
             document.getElementById('activity-input').value = 0;
             saveState();
             renderActivity();
+            updateSummaryStrip();
             if (manual) {
                 showToast('🎯 Günlük aktiflik puanı sıfırlandı.', 'info');
             }
@@ -1656,12 +1890,12 @@
             } else {
                 const remaining = ACTIVITY_TARGET - pts;
                 statusLabel.textContent = `Kalan Puan: ${remaining} (Hedef: 440)`;
-                statusLabel.className = 'font-bold text-amber-300';
-                progressBar.className = 'h-full bg-gradient-to-r from-amber-500 to-yellow-400 transition-all duration-300 rounded-full';
+                statusLabel.className = 'font-bold theme-accent-text';
+                progressBar.className = 'h-full theme-accent-btn transition-all duration-300 rounded-full';
             }
         }
 
-        // Ana Zamanlayıcı Döngüsü (Hata korumalı)
+        // Ana Zamanlayıcı Döngüsü
         function tick() {
             try {
                 const now = Date.now();
@@ -1697,6 +1931,7 @@
                 });
 
                 if (anyChanged) {
+                    updateSummaryStrip();
                     updateDocumentTitle();
                     syncMediaSessionNotification();
                 }
@@ -1743,7 +1978,7 @@
         function updateCharCount() {
             const len = (state.notes || '').length;
             const countEl = document.getElementById('notes-char-count');
-            if (countEl) countEl.textContent = `${len} karakter • Otomatik kaydedilir`;
+            if (countEl) countEl.textContent = `${len} karakter • Otomatik kayıt`;
         }
 
         // ==========================================
@@ -1782,7 +2017,7 @@
         }
 
         // ==========================================
-        // 11. BAŞLATMA (SAAT VE SAYAÇLAR EN ÖNCE BAŞLAR)
+        // 11. BAŞLATMA
         // ==========================================
         let mainLoopStarted = false;
 
@@ -1790,11 +2025,11 @@
             if (mainLoopStarted) return;
             mainLoopStarted = true;
 
-            // Saati ve geri sayım döngüsünü en başta başlat
             tick();
             setInterval(tick, 250);
 
             loadState();
+            setTheme(state.theme || 'obsidian');
             updateSoundUI();
             updateNotifyUI();
 
@@ -1811,6 +2046,7 @@
             });
 
             renderTreeEventPanel();
+            updateSummaryStrip();
             updateDocumentTitle();
             syncMediaSessionNotification();
             renderActivity();
