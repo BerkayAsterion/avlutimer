@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="theme-color" content="#020617">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Avataria Asistan">
+    <title>Avataria Asistan | Sayaç Paneli</title>
+
+    <!-- Dinamik PWA Manifest ve İkon (Güvenli Başlatma) -->
+    <script>
+        (function setupPWA() {
+            try {
+                const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#ea580c"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#g)"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-size="270">⏳</text></svg>`;
+                const iconUrl = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svgIcon)));
+                window.__AVATARIA_ICON_URL__ = iconUrl;
+
+                const appleLink = document.createElement('link');
+                appleLink.rel = 'apple-touch-icon';
+                appleLink.href = iconUrl;
+                document.head.appendChild(appleLink);
+
+                if (window.location.protocol.startsWith('http')) {
+                    const manifest = {
+                        name: 'Avataria Asistan',
+                        short_name: 'Avataria',
+                        description: 'Avlu, Bahçe, Aşçı, Evcil Hayvan & Buzul Zirve Sayacı',
+                        start_url: location.href,
+                        display: 'standalone',
+                        background_color: '#020617',
+                        theme_color: '#020617',
+                        icons: [
+                            { src: iconUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+                            { src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+                        ]
+                    };
+                    const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+                    const manifestLink = document.createElement('link');
+                    manifestLink.rel = 'manifest';
+                    manifestLink.href = URL.createObjectURL(blob);
+                    document.head.appendChild(manifestLink);
+                }
+            } catch (e) {
+                console.warn('PWA manifest hazırlanamadı:', e);
+            }
+        })();
+    </script>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --bg-primary: #020617;
+            --bg-card: rgba(15, 23, 42, 0.85);
+            --bg-inner: rgba(2, 6, 23, 0.9);
+            --border-subtle: rgba(30, 41, 59, 0.9);
+            --accent-main: #f59e0b;
+            --accent-soft: rgba(245, 158, 11, 0.15);
+            --accent-text: #fcd34d;
+            --accent-gradient-from: #f59e0b;
+            --accent-gradient-to: #eab308;
+            --glow-1: rgba(245, 158, 11, 0.12);
+            --glow-2: rgba(16, 185, 129, 0.08);
+        }
+
+        [data-theme="emerald"] {
+            --bg-primary: #02100d;
+            --bg-card: rgba(6, 30, 26, 0.85);
+            --bg-inner: rgba(2, 16, 13, 0.92);
+            --border-subtle: rgba(19, 78, 74, 0.7);
+            --accent-main: #10b981;
+            --accent-soft: rgba(16, 185, 129, 0.16);
+            --accent-text: #6ee7b7;
+            --accent-gradient-from: #10b981;
+            --accent-gradient-to: #14b8a6;
+            --glow-1: rgba(16, 185, 129, 0.14);
+            --glow-2: rgba(20, 184, 166, 0.10);
+        }
+
+        [data-theme="sapphire"] {
+            --bg-primary: #03071e;
+            --bg-card: rgba(15, 23, 56, 0.85);
+            --bg-inner: rgba(5, 10, 32, 0.92);
+            --border-subtle: rgba(49, 46, 129, 0.7);
+            --accent-main: #38bdf8;
+            --accent-soft: rgba(56, 189, 248, 0.16);
+            --accent-text: #7dd3fc;
+            --accent-gradient-from: #0ea5e9;
+            --accent-gradient-to: #6366f1;
+            --glow-1: rgba(56, 189, 248, 0.14);
+            --glow-2: rgba(99, 102, 241, 0.12);
+        }
+
+        [data-theme="nebula"] {
+            --bg-primary: #0f0414;
+            --bg-card: rgba(34, 12, 46, 0.85);
+            --bg-inner: rgba(16, 5, 22, 0.92);
+            --border-subtle: rgba(112, 26, 117, 0.65);
+            --accent-main: #f43f5e;
+            --accent-soft: rgba(244, 63, 94, 0.16);
+            --accent-text: #fda4af;
+            --accent-gradient-from: #f43f5e;
+            --accent-gradient-to: #a855f7;
+            --glow-1: rgba(244, 63, 94, 0.14);
+            --glow-2: rgba(168, 85, 247, 0.12);
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            transition: background-color 0.35s ease;
+        }
+
+        .theme-card {
+            background-color: var(--bg-card);
+            border-color: var(--border-subtle);
+            transition: background-color 0.35s ease, border-color 0.35s ease, transform 0.2s ease;
+        }
+
+        .theme-inner {
+            background-color: var(--bg-inner);
+            border-color: var(--border-subtle);
+        }
+
+        .theme-accent-btn {
+            background: linear-gradient(135deg, var(--accent-gradient-from), var(--accent-gradient-to));
+        }
+
+        .theme-accent-text {
+            color: var(--accent-text);
+        }
+
+        .theme-accent-soft {
+            background-color: var(--accent-soft);
+            border-color: color-mix(in srgb, var(--accent-main) 40%, transparent);
+            color: var(--accent-text);
+        }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.5); }
+        ::-webkit-scrollbar-thumb { background: var(--accent-main); border-radius: 9999px; opacity: 0.6; }
+
+        @keyframes finished-pulse {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.6);
+                border-color: rgba(244, 63, 94, 0.95);
+            }
+            50% {
+                box-shadow: 0 0 22px 4px rgba(244, 63, 94, 0.3);
+                border-color: rgba(251, 191, 36, 0.95);
+            }
+        }
+        .timer-finished-card {
+            animation: finished-pulse 1.5s infinite ease-in-out !important;
+        }
+
+        .ring-progress {
+            transition: stroke-dashoffset 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+    </style>
+</head>
+<body class="text-slate-100 min-h-screen flex flex-col selection:bg-amber-500 selection:text-slate-950">
+
+    <!-- Dinamik Tema Arka Plan Işıkları -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+        <div class="absolute -top-40 -left-40 w-[28rem] h-[28rem] rounded-full blur-3xl transition-colors duration-500" style="background: var(--glow-1)"></div>
+        <div class="absolute top-1/3 -right-40 w-[26rem] h-[26rem] rounded-full blur-3xl transition-colors duration-500" style="background: var(--glow-2)"></div>
+        <div class="absolute -bottom-40 left-1/3 w-[28rem] h-[28rem] rounded-full blur-3xl transition-colors duration-500" style="background: var(--glow-1)"></div>
+    </div>
+
+    <!-- Bildirim Mesaj Kutusu -->
+    <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-1.5 max-w-xs w-full pointer-events-none px-3 sm:px-0"></div>
+
+    <!-- KOMPAKT HEADER -->
+    <header class="relative z-20 border-b backdrop-blur-2xl sticky top-0 theme-card">
+        <div class="max-w-7xl mx-auto px-3 py-2 flex flex-wrap items-center justify-between gap-2">
+            <!-- Sol: Marka & Başlık -->
+            <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-xl theme-accent-btn flex items-center justify-center shadow text-slate-950 font-extrabold text-base shrink-0">
+                    ⏳
+                </div>
+                <div>
+                    <div class="flex items-center gap-1.5">
+                        <h1 class="font-extrabold text-sm sm:text-base tracking-tight text-white">Avataria Asistan</h1>
+                        <span class="text-[9px] font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded-full border theme-accent-soft">PANEL</span>
+                    </div>
+                    <p class="text-[10px] text-slate-400">Avlu, Bahçe, Aşçı, Evcil Hayvan & Buzul Zirve</p>
+                </div>
+            </div>
+
+            <!-- Orta: Canlı Durum -->
+            <div class="hidden xl:flex items-center gap-2.5 px-3 py-1 rounded-xl border theme-inner text-[11px]">
+                <div class="flex items-center gap-1.5 pr-2.5 border-r border-slate-800">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span class="text-slate-400">Aktif:</span>
+                    <span id="summary-active-count" class="font-mono font-extrabold text-white">0 / 11</span>
+                </div>
+                <div class="flex items-center gap-1.5 pr-2.5 border-r border-slate-800">
+                    <span class="text-slate-400">En Yakın:</span>
+                    <span id="summary-next-timer" class="font-mono font-bold theme-accent-text">Yok</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                    <span class="text-slate-400">Aktiflik:</span>
+                    <span id="summary-activity-mini" class="font-mono font-bold text-emerald-300">0 / 440</span>
+                </div>
+            </div>
+
+            <!-- Sağ: Kontroller -->
+            <div class="flex items-center gap-1.5 flex-wrap">
+                <div class="flex items-center gap-1.5 border px-2 py-1 rounded-lg theme-inner">
+                    <span class="text-[10px] text-slate-400">Saat:</span>
+                    <span id="live-clock" class="font-mono text-xs font-extrabold theme-accent-text">--:--:--</span>
+                </div>
+
+                <div class="flex items-center gap-1 p-0.5 rounded-lg border theme-inner" title="Tema Değiştir">
+                    <button onclick="setTheme('obsidian')" id="theme-btn-obsidian" class="w-5 h-5 rounded bg-amber-500 border-2 border-white/80 transition hover:scale-110" title="Obsidyen Altın"></button>
+                    <button onclick="setTheme('emerald')" id="theme-btn-emerald" class="w-5 h-5 rounded bg-emerald-500 border-2 border-transparent transition hover:scale-110" title="Gece Zümrüdü"></button>
+                    <button onclick="setTheme('sapphire')" id="theme-btn-sapphire" class="w-5 h-5 rounded bg-sky-500 border-2 border-transparent transition hover:scale-110" title="Kraliyet Safiri"></button>
+                    <button onclick="setTheme('nebula')" id="theme-btn-nebula" class="w-5 h-5 rounded bg-rose-500 border-2 border-transparent transition hover:scale-110" title="Kızıl Nebula"></button>
+                </div>
+
+                <button id="btn-install-pwa" onclick="installPWA()" class="hidden items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold theme-accent-btn text-slate-950 transition active:scale-95">
+                    <span>📲</span><span>Kur</span>
+                </button>
+
+                <button id="btn-notify" onclick="toggleNotifications()" class="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-200 transition active:scale-95">
+                    <span id="notify-icon">🔔</span>
+                    <span id="notify-status-text" class="hidden sm:inline">Bildirim Kapalı</span>
+                </button>
+
+                <button id="btn-sound-toggle" onclick="toggleSound()" class="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-200 transition active:scale-95">
+                    <span id="sound-icon">🔊</span>
+                    <span id="sound-text" class="hidden sm:inline">Ses Açık</span>
+                </button>
+
+                <button onclick="playChime(true)" class="px-2 py-1 rounded-lg text-[11px] font-bold border theme-accent-soft transition active:scale-95 hover:brightness-110">
+                    Test
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ANA İÇERİK ALANI (KOMPAKT) -->
+    <main class="relative z-10 flex-1 max-w-7xl w-full mx-auto px-3 py-4 space-y-4">
+
+        <!-- ===================================================================== -->
+        <!-- 1. BUZUL ZİRVE 2027 PANELİ (MASA & TERAS BİRLEŞTİRİLMİŞ)              -->
+        <!-- ===================================================================== -->
+        <section id="event-icepeak-section" class="backdrop-blur-2xl border rounded-2xl p-3.5 sm:p-4 shadow-xl space-y-3 theme-card">
+            <!-- Üst Başlık & Pass Seviyesi Seçici -->
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 pb-2.5 border-b border-slate-800/80">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-400/20 to-indigo-500/20 border border-sky-400/40 flex items-center justify-center text-lg shrink-0">
+                        🏔️
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <h2 class="text-sm sm:text-base font-extrabold text-white">Yılbaşı 2027: Buzul Zirve</h2>
+                            <span class="text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/35">
+                                Etkinlik
+                            </span>
+                        </div>
+                        <p class="text-[10px] text-slate-400">Çay Evi (2 Sa), Kanyon, Avapaka & Kardan Adam Sayaçları</p>
+                    </div>
+                </div>
+
+                <!-- Çay Evi Pass Seviyesi Özeti -->
+                <div class="flex flex-wrap items-center gap-2.5 border rounded-xl px-2.5 py-1.5 theme-inner text-[11px]">
+                    <div class="flex items-center gap-1.5">
+                        <label for="pass-level-select" class="font-bold text-sky-300 whitespace-nowrap">🍵 Pass Sv:</label>
+                        <select id="pass-level-select" onchange="setPassLevel(this.value)" class="bg-slate-900 border border-slate-700 focus:border-sky-500 rounded-md px-1.5 py-0.5 font-mono text-[11px] font-bold text-white outline-none">
+                            <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>
+                            <option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option>
+                        </select>
+                    </div>
+                    <div class="flex items-center gap-2 font-mono border-l border-slate-800 pl-2.5">
+                        <span class="text-slate-300">Masa: <strong id="pass-table-val" class="text-purple-300">5</strong> toz</span>
+                        <span class="text-slate-600">•</span>
+                        <span class="text-slate-300">Teras: <strong id="pass-terrace-val" class="text-sky-300">50</strong> kar</span>
+                        <span class="text-slate-600">•</span>
+                        <span class="text-slate-300">Değirmen: <strong id="pass-mill-val" class="text-amber-300">4</strong> çay</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SATIR 1: Masa (1 Sa) | Teras & Değirmen (2 Sa) | Kanyon (30 dk) | Avapaka (8 Sa) -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+
+                <!-- 1. Masa (1 Saat) -->
+                <div id="card-teaTable" class="border rounded-xl p-2.5 flex flex-col justify-between transition-all theme-inner">
+                    <div>
+                        <div class="flex items-center justify-between gap-1">
+                            <span class="text-[11px] font-bold text-purple-300 truncate">🪑 Masa (1 Sa)</span>
+                            <button onclick="createCalendarReminder('teaTable')" class="text-[10px] text-slate-400 hover:text-white" title="Alarm">📅</button>
+                        </div>
+                        <div id="display-teaTable" class="font-mono text-lg font-extrabold text-white text-center my-1">01:00:00</div>
+                        <div id="eta-teaTable" class="text-[10px] text-slate-400 text-center mb-1.5">60 dk</div>
+                    </div>
+                    <div class="space-y-1.5">
+                        <div id="controls-teaTable" class="grid grid-cols-3 gap-1"></div>
+                        <div class="flex items-center gap-1 pt-1 border-t border-slate-800/80">
+                            <input type="number" id="custom-min-teaTable" min="1" max="999" placeholder="dk" class="w-full bg-slate-900 border border-slate-700 rounded px-1.5 py-0.5 text-[10px] text-white outline-none">
+                            <button onclick="startCustomTimer('teaTable')" class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-purple-500/20 text-purple-300 border border-purple-500/40 shrink-0">Kur</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. BİRLEŞİK: Teras & Değirmen (2 Saat) -->
+                <div id="card-teaTerraceMill" class="border rounded-xl p-2.5 flex flex-col justify-between transition-all theme-inner">
+                    <div>
+                        <div class="flex items-center justify-between gap-1">
+                            <span class="text-[11px] font-bold text-sky-300 truncate">🏔️ Teras & Değirmen (2 Sa)</span>
+                            <button onclick="createCalendarReminder('teaTerraceMill')" class="text-[10px] text-slate-400 hover:text-white" title="Alarm">📅</button>
+                        </div>
+                        <div id="display-teaTerraceMill" class="font-mono text-lg font-extrabold text-white text-center my-1">02:00:00</div>
+                        <div id="eta-teaTerraceMill" class="text-[10px] text-slate-400 text-center mb-1.5">120 dk</div>
+                    </div>
+                    <div class="space-y-1.5">
+                        <div id="controls-teaTerraceMill" class="grid grid-cols-3 gap-1"></div>
+                        <div class="flex items-center gap-1 pt-1 border-t border-slate-800/80">
+                            <input type="number" id="custom-min-teaTerraceMill" min="1" max="999" placeholder="dk" class="w-full bg-slate-900 border border-slate-700 rounded px-1.5 py-0.5 text-[10px] text-white outline-none">
+                            <button onclick="startCustomTimer('teaTerraceMill')" class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-sky-500/20 text-sky-300 border border-sky-500/40 shrink-0">Kur</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Kanyon Derinlikleri (3 Hak + 30 Dk) -->
+                <div id="card-canyon" class="border rounded-xl p-2.5 flex flex-col justify-between transition-all theme-inner">
+                    <div>
+                        <div class="flex items-center justify-between gap-1">
+                            <span class="text-[11px] font-bold text-teal-300 truncate">⛏️ Kanyon (30 dk)</span>
+                            <div class="flex items-center gap-1">
+                                <button onclick="adjustCanyonCharges(-1)" class="w-4 h-4 rounded bg-slate-800 text-rose-300 font-bold text-[10px] leading-none">-</button>
+                                <span id="canyon-charges-display" class="font-mono text-[10px] font-extrabold text-teal-300">3/3</span>
+                                <button onclick="adjustCanyonCharges(1)" class="w-4 h-4 rounded bg-slate-800 text-emerald-300 font-bold text-[10px] leading-none">+</button>
+                            </div>
+                        </div>
+                        <div id="display-canyon" class="font-mono text-lg font-extrabold text-white text-center my-1">30:00</div>
+                        <div id="eta-canyon" class="text-[10px] text-slate-400 text-center mb-1.5">30 dk</div>
+                    </div>
+                    <div class="space-y-1.5">
+                        <div id="controls-canyon" class="grid grid-cols-3 gap-1"></div>
+                        <div class="flex items-center gap-1 pt-1 border-t border-slate-800/80">
+                            <input type="number" id="custom-min-canyon" min="1" max="999" placeholder="dk" class="w-full bg-slate-900 border border-slate-700 rounded px-1.5 py-0.5 text-[10px] text-white outline-none">
+                            <button onclick="startCustomTimer('canyon')" class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-teal-500/20 text-teal-300 border border-teal-500/40 shrink-0">Kur</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. Avapaka Görevi (8 Saat) -->
+                <div id="card-avapakaQuest" class="border rounded-xl p-2.5 flex flex-col justify-between transition-all theme-inner">
+                    <div>
+                        <div class="flex items-center justify-between gap-1">
+                            <span class="text-[11px] font-bold text-indigo-300 truncate">⛄ Avapaka (8 Sa)</span>
+                            <button onclick="createCalendarReminder('avapakaQuest')" class="text-[10px] text-slate-400 hover:text-white" title="Alarm">📅</button>
+                        </div>
+                        <div id="display-avapakaQuest" class="font-mono text-lg font-extrabold text-white text-center my-1">08:00:00</div>
+                        <div id="eta-avapakaQuest" class="text-[10px] text-slate-400 text-center mb-1.5">480 dk</div>
+                    </div>
+                    <div class="space-y-1.5">
+                        <div id="controls-avapakaQuest" class="grid grid-cols-3 gap-1"></div>
+                        <div class="flex items-center gap-1 pt-1 border-t border-slate-800/80">
+                            <input type="number" id="custom-min-avapakaQuest" min="1" max="999" placeholder="dk" class="w-full bg-slate-900 border border-slate-700 rounded px-1.5 py-0.5 text-[10px] text-white outline-none">
+                            <button onclick="startCustomTimer('avapakaQuest')" class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 shrink-0">Kur</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- SATIR 2: Kardan Adam Bölgeleri (Sokak 15, Park & Meydan 20, Kayak Yeri 25) -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+
+                <!-- Sokak (15 Dk) -->
+                <div id="card-snowStreet" class="border rounded-xl p-2.5 flex flex-col justify-between transition-all theme-inner">
+                    <div>
+                        <div class="flex items-center justify-between gap-1">
+                            <span class="text-[11px] font-bold text-slate-200 truncate">🏙️ Sokak (15 dk)</span>
+                            <button onclick="createCalendarReminder('snowStreet')" class="text-[10px] text-slate-400 hover:text-white" title="Alarm">📅</button>
+                        </div>
+                        <div id="display-snowStreet" class="font-mono text-lg font-extrabold text-white text-center my-1">15:00</div>
+                        <div id="eta-snowStreet" class="text-[10px] text-slate-400 text-center mb-1.5">15 dk</div>
+                    </div>
+                    <div class="space-y-1.5">
+                        <div id="controls-snowStreet" class="grid grid-cols-3 gap-1"></div>
+                        <div class="flex items-center gap-1 pt-1 border-t border-slate-800/80">
+                            <input type="number" id="custom-min-snowStreet" min="1" max="999" placeholder="dk" class="w-full bg-slate-900 border border-slate-700 rounded px-1.5 py-0.5 text-[10px] text-white outline-none">
+                            <button onclick="startCustomTimer('snowStreet')" class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-700/60 text-slate-200 border border-slate-600 shrink-0">Kur</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Park & Meydan (20 Dk) -->
+                <div id="card-snowParkSquare" class="border rounded-xl p-2.5 flex flex-col justify-between transition-all theme-inner">
+                    <div>
+                        <div class="flex items-center justify-between gap-1">
+                            <span class="text-[11px] font-bold text-emerald-300 truncate">🌲🏛️ Park & Meydan (20 dk)</span>
+                            <button onclick="createCalendarReminder('snowParkSquare')" class="text-[10px] text-slate-400 hover:text-white" title="Alarm">📅</button>
+                        </div>
+                        <div id="display-snowParkSquare" class="font-mono text-lg font-extrabold text-white text-center my-1">20:00</div>
+                        <div id="eta-snowParkSquare" class="text-[10px] text-slate-400 text-center mb-1.5">20 dk</div>
+                    </div>
+                    <div class="space-y-1.5">
+                        <div id="controls-snowParkSquare" class="grid grid-cols-3 gap-1"></div>
+                        <div class="flex items-center gap-1 pt-1 border-t border-slate-800/80">
+                            <input type="number" id="custom-min-snowParkSquare" min="1" max="999" placeholder="dk" class="w-full bg-slate-900 border border-slate-700 rounded px-1.5 py-0.5 text-[10px] text-white outline-none">
+                            <button onclick="startCustomTimer('snowParkSquare')" class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 shrink-0">Kur</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kayak Yeri (25 Dk) -->
+                <div id="card-snowSki" class="border rounded-xl p-2.5 flex flex-col justify-between transition-all theme-inner">
+                    <div>
+                        <div class="flex items-center justify-between gap-1">
+                            <span class="text-[11px] font-bold text-rose-300 truncate">🎿 Kayak Yeri (25 dk)</span>
+                            <button onclick="createCalendarReminder('snowSki')" class="text-[10px] text-slate-400 hover:text-white" title="Alarm">📅</button>
+                        </div>
+                        <div id="display-snowSki" class="font-mono text-lg font-extrabold text-white text-center my-1">25:00</div>
+                        <div id="eta-snowSki" class="text-[10px] text-slate-400 text-center mb-1.5">25 dk</div>
+                    </div>
+                    <div class="space-y-1.5">
+                        <div id="controls-snowSki" class="grid grid-cols-3 gap-1"></div>
+                        <div class="flex items-center gap-1 pt-1 border-t border-slate-800/80">
+                            <input type="number" id="custom-min-snowSki" min="1" max="999" placeholder="dk" class="w-full bg-slate-900 border border-slate-700 rounded px-1.5 py-0.5 text-[10px] text-white outline-none">
+                            <button onclick="startCustomTimer('snowSki')" class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40 shrink-0">Kur</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- 2. KALICI ANA SAYAÇLAR (AVLU, BAHÇE, AŞÇI) — KOMPAKT                  -->
+        <!-- ===================================================================== -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+
+            <!-- KART 1: AVLU (30 Dk) -->
+            <div id="card-courtyard" class="backdrop-blur-2xl border rounded-2xl p-3.5 shadow-lg flex flex-col justify-between transition-all duration-300 theme-card">
+                <div>
+                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                        <div class="flex items-center gap-2">
+                            <div class="w-8 h-8 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-lg shrink-0">🍂</div>
+                            <div>
+                                <h2 class="text-sm font-bold text-white">Avlu Temizleme</h2>
+                                <span class="text-[10px] font-semibold text-amber-300">30 Dk Döngü</span>
+                            </div>
+                        </div>
+                        <button onclick="createCalendarReminder('courtyard')" class="px-2 py-1 rounded-lg text-[10px] font-semibold bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700 transition active:scale-95">📅 Alarm</button>
+                    </div>
+
+                    <div id="badge-courtyard" class="min-h-[22px] mb-1 flex items-center justify-center"></div>
+
+                    <div class="relative flex items-center justify-center my-1 py-1.5 rounded-xl border theme-inner">
+                        <svg class="w-32 h-32" viewBox="0 0 160 160">
+                            <circle cx="80" cy="80" r="68" fill="none" stroke="rgba(30,41,59,0.8)" stroke-width="10"></circle>
+                            <circle id="ring-courtyard" class="ring-progress" cx="80" cy="80" r="68" fill="none" stroke="#f59e0b" stroke-width="10" stroke-linecap="round" stroke-dasharray="427.25" stroke-dashoffset="0"></circle>
+                        </svg>
+                        <div class="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none">
+                            <div id="display-courtyard" class="font-mono text-2xl font-extrabold tracking-tight text-white">30:00</div>
+                            <div id="eta-courtyard" class="text-[10px] text-slate-400 mt-0.5 font-medium">Bitiş: --:--</div>
+                        </div>
+                    </div>
+
+                    <div id="controls-courtyard" class="grid grid-cols-3 gap-1.5 mt-2"></div>
+                </div>
+
+                <div class="mt-2.5 pt-2 border-t border-slate-800/80 flex items-center gap-1.5">
+                    <input type="number" id="custom-min-courtyard" min="1" max="999" placeholder="Kalan dk (örn: 20)" class="w-full bg-slate-950/90 border border-slate-700 focus:border-amber-500 rounded-lg px-2.5 py-1 text-[11px] text-white placeholder-slate-500 outline-none">
+                    <button onclick="startCustomTimer('courtyard')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 shrink-0">Özel</button>
+                </div>
+            </div>
+
+            <!-- KART 2: BAHÇE (60 Dk) -->
+            <div id="card-garden" class="backdrop-blur-2xl border rounded-2xl p-3.5 shadow-lg flex flex-col justify-between transition-all duration-300 theme-card">
+                <div>
+                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                        <div class="flex items-center gap-2">
+                            <div class="w-8 h-8 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-lg shrink-0">🌻</div>
+                            <div>
+                                <h2 class="text-sm font-bold text-white">Bahçe Bakımı</h2>
+                                <span class="text-[10px] font-semibold text-emerald-300">60 Dk Döngü</span>
+                            </div>
+                        </div>
+                        <button onclick="createCalendarReminder('garden')" class="px-2 py-1 rounded-lg text-[10px] font-semibold bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700 transition active:scale-95">📅 Alarm</button>
+                    </div>
+
+                    <div id="badge-garden" class="min-h-[22px] mb-1 flex items-center justify-center"></div>
+
+                    <div class="relative flex items-center justify-center my-1 py-1.5 rounded-xl border theme-inner">
+                        <svg class="w-32 h-32" viewBox="0 0 160 160">
+                            <circle cx="80" cy="80" r="68" fill="none" stroke="rgba(30,41,59,0.8)" stroke-width="10"></circle>
+                            <circle id="ring-garden" class="ring-progress" cx="80" cy="80" r="68" fill="none" stroke="#10b981" stroke-width="10" stroke-linecap="round" stroke-dasharray="427.25" stroke-dashoffset="0"></circle>
+                        </svg>
+                        <div class="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none">
+                            <div id="display-garden" class="font-mono text-2xl font-extrabold tracking-tight text-white">60:00</div>
+                            <div id="eta-garden" class="text-[10px] text-slate-400 mt-0.5 font-medium">Bitiş: --:--</div>
+                        </div>
+                    </div>
+
+                    <div id="controls-garden" class="grid grid-cols-3 gap-1.5 mt-2"></div>
+                </div>
+
+                <div class="mt-2.5 pt-2 border-t border-slate-800/80 flex items-center gap-1.5">
+                    <input type="number" id="custom-min-garden" min="1" max="999" placeholder="Kalan dk (örn: 40)" class="w-full bg-slate-950/90 border border-slate-700 focus:border-emerald-500 rounded-lg px-2.5 py-1 text-[11px] text-white placeholder-slate-500 outline-none">
+                    <button onclick="startCustomTimer('garden')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 shrink-0">Özel</button>
+                </div>
+            </div>
+
+            <!-- KART 3: AŞÇI (60 Dk) -->
+            <div id="card-chef" class="backdrop-blur-2xl border rounded-2xl p-3.5 shadow-lg flex flex-col justify-between transition-all duration-300 theme-card">
+                <div>
+                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                        <div class="flex items-center gap-2">
+                            <div class="w-8 h-8 rounded-xl bg-orange-500/15 border border-orange-500/30 flex items-center justify-center text-lg shrink-0">👨‍🍳</div>
+                            <div>
+                                <h2 class="text-sm font-bold text-white">Aşçı Süresi</h2>
+                                <span class="text-[10px] font-semibold text-orange-300">60 Dk Döngü</span>
+                            </div>
+                        </div>
+                        <button onclick="createCalendarReminder('chef')" class="px-2 py-1 rounded-lg text-[10px] font-semibold bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700 transition active:scale-95">📅 Alarm</button>
+                    </div>
+
+                    <div id="badge-chef" class="min-h-[22px] mb-1 flex items-center justify-center"></div>
+
+                    <div class="relative flex items-center justify-center my-1 py-1.5 rounded-xl border theme-inner">
+                        <svg class="w-32 h-32" viewBox="0 0 160 160">
+                            <circle cx="80" cy="80" r="68" fill="none" stroke="rgba(30,41,59,0.8)" stroke-width="10"></circle>
+                            <circle id="ring-chef" class="ring-progress" cx="80" cy="80" r="68" fill="none" stroke="#f97316" stroke-width="10" stroke-linecap="round" stroke-dasharray="427.25" stroke-dashoffset="0"></circle>
+                        </svg>
+                        <div class="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none">
+                            <div id="display-chef" class="font-mono text-2xl font-extrabold tracking-tight text-white">60:00</div>
+                            <div id="eta-chef" class="text-[10px] text-slate-400 mt-0.5 font-medium">Bitiş: --:--</div>
+                        </div>
+                    </div>
+
+                    <div id="controls-chef" class="grid grid-cols-3 gap-1.5 mt-2"></div>
+                </div>
+
+                <div class="mt-2.5 pt-2 border-t border-slate-800/80 flex items-center gap-1.5">
+                    <input type="number" id="custom-min-chef" min="1" max="999" placeholder="Kalan dk (örn: 25)" class="w-full bg-slate-950/90 border border-slate-700 focus:border-orange-500 rounded-lg px-2.5 py-1 text-[11px] text-white placeholder-slate-500 outline-none">
+                    <button onclick="startCustomTimer('chef')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-orange-500/20 hover:bg-orange-500/30 text-orange-300 border border-orange-500/40 shrink-0">Özel</button>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- 3. ALT MODÜLLER: AKTİFLİK, ALTIN NOTLARI & EVCİL HAYVAN (KOMPAKT)     -->
+        <!-- ===================================================================== -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+
+            <!-- MODÜL 1: GÜNLÜK AKTİFLİK -->
+            <div class="backdrop-blur-2xl border rounded-2xl p-3.5 shadow-lg flex flex-col justify-between theme-card">
+                <div>
+                    <div class="flex items-center justify-between gap-2 mb-2.5">
+                        <div class="flex items-center gap-2">
+                            <div class="w-8 h-8 rounded-xl border flex items-center justify-center text-lg theme-accent-soft">🎯</div>
+                            <div>
+                                <h3 class="font-bold text-white text-sm">Günlük Aktiflik</h3>
+                                <p class="text-[10px] text-slate-400">Hedef: <strong class="theme-accent-text">440</strong> • 21:00 sıfırlama</p>
+                            </div>
+                        </div>
+                        <button onclick="resetActivity(true)" class="px-2 py-1 rounded-lg text-[10px] font-semibold bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700">Sıfırla</button>
+                    </div>
+
+                    <div class="border rounded-xl p-2.5 space-y-2 theme-inner">
+                        <div class="flex items-center justify-between gap-2">
+                            <label for="activity-input" class="text-[11px] font-semibold text-slate-300">Puan:</label>
+                            <div class="flex items-center gap-1.5">
+                                <input type="number" id="activity-input" min="0" max="9999" value="0" oninput="updateActivityFromInput()" class="w-20 bg-slate-900 border border-slate-700 focus:border-amber-500 rounded-lg px-2 py-1 text-right font-mono font-bold text-sm text-white outline-none">
+                                <span class="text-[11px] font-mono text-slate-400">/ 440</span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-4 gap-1">
+                            <button onclick="addActivityPoints(10)" class="py-1 rounded text-[11px] font-bold bg-slate-800/90 hover:bg-slate-700 border border-slate-700 theme-accent-text">+10</button>
+                            <button onclick="addActivityPoints(25)" class="py-1 rounded text-[11px] font-bold bg-slate-800/90 hover:bg-slate-700 border border-slate-700 theme-accent-text">+25</button>
+                            <button onclick="addActivityPoints(50)" class="py-1 rounded text-[11px] font-bold bg-slate-800/90 hover:bg-slate-700 border border-slate-700 theme-accent-text">+50</button>
+                            <button onclick="addActivityPoints(100)" class="py-1 rounded text-[11px] font-bold bg-slate-800/90 hover:bg-slate-700 border border-slate-700 theme-accent-text">+100</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-2.5 border rounded-xl p-2.5 space-y-1.5 theme-inner">
+                    <div class="flex items-center justify-between text-[11px]">
+                        <span id="activity-status-label" class="font-bold theme-accent-text">Kalan: 440</span>
+                        <span id="activity-percent-label" class="font-mono font-bold text-slate-300">%0</span>
+                    </div>
+                    <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                        <div id="activity-progress-bar" class="h-full theme-accent-btn transition-all duration-300 rounded-full" style="width: 0%"></div>
+                    </div>
+                    <div class="flex items-center justify-between text-[10px] text-slate-400">
+                        <span>Sıfırlama: 21:00</span>
+                        <span id="activity-reset-countdown" class="font-mono text-slate-300">--:--:--</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MODÜL 2: ALTIN & TAKAS NOTLARI -->
+            <div class="backdrop-blur-2xl border rounded-2xl p-3.5 shadow-lg flex flex-col justify-between theme-card">
+                <div>
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                        <div class="flex items-center gap-2">
+                            <div class="w-8 h-8 rounded-xl bg-yellow-500/15 border border-yellow-500/30 flex items-center justify-center text-lg">💰</div>
+                            <div>
+                                <h3 class="font-bold text-white text-sm">Altın & Takas Notları</h3>
+                                <p class="text-[10px] text-slate-400">Otomatik kayıtlı notlar</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <span id="notes-saved-badge" class="text-[10px] font-semibold text-emerald-400 opacity-0 transition-opacity">✓</span>
+                            <button onclick="insertTimestamp()" class="px-2 py-1 rounded-lg text-[10px] font-semibold bg-slate-800/90 hover:bg-slate-700 theme-accent-text border border-slate-700">+ Saat</button>
+                        </div>
+                    </div>
+
+                    <textarea id="player-notes" oninput="saveNotes()" rows="6" placeholder="- Mevcut altın:&#10;- Takas / hesap notları..." class="w-full border border-slate-700/80 focus:border-amber-500 rounded-xl p-2.5 text-xs text-slate-200 placeholder-slate-500 outline-none resize-none leading-relaxed theme-inner"></textarea>
+                </div>
+
+                <div class="mt-2 flex items-center justify-between text-[10px] text-slate-400">
+                    <span id="notes-char-count">0 karakter</span>
+                    <button onclick="clearNotes()" class="text-rose-400 hover:text-rose-300 font-medium">Temizle</button>
+                </div>
+            </div>
+
+            <!-- MODÜL 3: EVCİL HAYVAN UYKUSU (2 SA 45 DK / 165 DK) -->
+            <div id="card-petSleep" class="backdrop-blur-2xl border rounded-2xl p-3.5 shadow-lg flex flex-col justify-between transition-all duration-300 theme-card">
+                <div>
+                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                        <div class="flex items-center gap-2">
+                            <div class="w-8 h-8 rounded-xl bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center text-lg shrink-0">🐾</div>
+                            <div>
+                                <h3 class="font-bold text-white text-sm">Evcil Hayvan Uykusu</h3>
+                                <span class="text-[10px] font-semibold text-indigo-300">2 Sa 45 Dk (165 Dk)</span>
+                            </div>
+                        </div>
+                        <button onclick="createCalendarReminder('petSleep')" class="px-2 py-1 rounded-lg text-[10px] font-semibold bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700 transition active:scale-95">📅 Alarm</button>
+                    </div>
+
+                    <div id="badge-petSleep" class="min-h-[22px] mb-1 flex items-center justify-center"></div>
+
+                    <div class="relative flex items-center justify-center my-1 py-1.5 rounded-xl border theme-inner">
+                        <svg class="w-32 h-32" viewBox="0 0 160 160">
+                            <circle cx="80" cy="80" r="68" fill="none" stroke="rgba(30,41,59,0.8)" stroke-width="10"></circle>
+                            <circle id="ring-petSleep" class="ring-progress" cx="80" cy="80" r="68" fill="none" stroke="#818cf8" stroke-width="10" stroke-linecap="round" stroke-dasharray="427.25" stroke-dashoffset="0"></circle>
+                        </svg>
+                        <div class="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none">
+                            <div id="display-petSleep" class="font-mono text-xl font-extrabold tracking-tight text-white">02:45:00</div>
+                            <div id="eta-petSleep" class="text-[10px] text-slate-400 mt-0.5 font-medium">Uyanma: --:--</div>
+                        </div>
+                    </div>
+
+                    <div id="controls-petSleep" class="grid grid-cols-3 gap-1.5 mt-2"></div>
+                </div>
+
+                <div class="mt-2.5 pt-2 border-t border-slate-800/80 flex items-center gap-1.5">
+                    <input type="number" id="custom-min-petSleep" min="1" max="999" placeholder="Kalan dk (örn: 90)" class="w-full bg-slate-950/90 border border-slate-700 focus:border-indigo-500 rounded-lg px-2.5 py-1 text-[11px] text-white placeholder-slate-500 outline-none">
+                    <button onclick="startCustomTimer('petSleep')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300 border border-indigo-500/40 shrink-0">Özel</button>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Alt Bilgi -->
+    <footer class="relative z-10 border-t py-2 px-3 mt-3 theme-card">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-[10px] text-slate-400">
+            <span>Avataria Asistan</span>
+            <span>Avlu • Bahçe • Aşçı • Aktiflik • Evcil Hayvan • Buzul Zirve 2027</span>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT UYGULAMA MANTIĞI -->
+    <script>
+        const BASE_TITLE = 'Avataria Asistan';
+        const RING_CIRCUMFERENCE = 2 * Math.PI * 68;
+
+        const ALL_TIMER_KEYS = [
+            'courtyard', 'garden', 'chef', 'petSleep',
+            'teaTable', 'teaTerraceMill', 'canyon', 'avapakaQuest',
+            'snowStreet', 'snowParkSquare', 'snowSki'
+        ];
+
+        const TIMER_META = {
+            courtyard:       { name: 'Avlu Temizleme',            shortName: 'Avlu',             stdMin: 30,  emoji: '🍂', isMini: false },
+            garden:          { name: 'Bahçe Bakımı',              shortName: 'Bahçe',            stdMin: 60,  emoji: '🌻', isMini: false },
+            chef:            { name: 'Aşçı Süresi',               shortName: 'Aşçı',             stdMin: 60,  emoji: '👨‍🍳', isMini: false },
+            petSleep:        { name: 'Evcil Hayvan Uykusu',       shortName: 'Evcil Hayvan',     stdMin: 165, emoji: '🐾', isMini: false },
+            teaTable:        { name: 'Çay Evi: Masa',             shortName: 'Masa',             stdMin: 60,  emoji: '🪑', isMini: true  },
+            teaTerraceMill:  { name: 'Çay Evi: Teras & Değirmen', shortName: 'Teras & Değirmen', stdMin: 120, emoji: '🏔️', isMini: true  },
+            canyon:          { name: 'Kanyon Derinlikleri',       shortName: 'Kanyon',           stdMin: 30,  emoji: '⛏️', isMini: true  },
+            avapakaQuest:    { name: 'Avapaka Görevi',            shortName: 'Avapaka',          stdMin: 480, emoji: '⛄', isMini: true  },
+            snowStreet:      { name: 'Sokak (Kardan Adam)',       shortName: 'Sokak',            stdMin: 15,  emoji: '🏙️', isMini: true  },
+            snowParkSquare:  { name: 'Park & Meydan',             shortName: 'Park & Meydan',    stdMin: 20,  emoji: '🌲🏛️', isMini: true  },
+            snowSki:         { name: 'Kayak Yeri',                shortName: 'Kayak',            stdMin: 25,  emoji: '🎿', isMini: true  }
+        };
+
+        const ACTIVITY_TARGET = 440;
+        const STORAGE_KEY = 'avataria_asistan_icepeak_v4';
+
+        function createDefaultTimerState(defaultSec) {
+            return {
+                status: 'IDLE',
+                targetEndTime: null,
+                remainingSec: defaultSec,
+                totalSec: defaultSec,
+                isCustomOneTime: false
+            };
+        }
+
+        let state = {
+            theme: 'obsidian',
+            soundEnabled: true,
+            notificationsEnabled: false,
+            passLevel: 1,
+            canyonCharges: 3,
+            timers: {},
+            activityPoints: 0,
+            lastActivityCycleId: null,
+            notes: ''
+        };
+
+        ALL_TIMER_KEYS.forEach(k => {
+            state.timers[k] = createDefaultTimerState(TIMER_META[k].stdMin * 60);
+        });
+
+        function getStandardSeconds(key) {
+            return (TIMER_META[key]?.stdMin || 30) * 60;
+        }
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('avataria_asistan_icepeak_v3') || localStorage.getItem('avataria_asistan_icepeak_v2') || localStorage.getItem('avataria_asistan_icepeak_v1');
+                if (!raw) return;
+                const parsed = JSON.parse(raw);
+
+                if (typeof parsed.theme === 'string') state.theme = parsed.theme;
+                if (typeof parsed.soundEnabled === 'boolean') state.soundEnabled = parsed.soundEnabled;
+                if (typeof parsed.notificationsEnabled === 'boolean') {
+                    state.notificationsEnabled = parsed.notificationsEnabled;
+                } else if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+                    state.notificationsEnabled = true;
+                }
+                if (typeof parsed.passLevel === 'number') state.passLevel = Math.min(10, Math.max(1, parsed.passLevel));
+                if (typeof parsed.canyonCharges === 'number') state.canyonCharges = Math.min(3, Math.max(0, parsed.canyonCharges));
+
+                if (parsed.timers) {
+                    ALL_TIMER_KEYS.forEach(key => {
+                        const defSec = getStandardSeconds(key);
+                        if (parsed.timers[key]) {
+                            state.timers[key] = { ...createDefaultTimerState(defSec), ...parsed.timers[key] };
+                        } else if (key === 'teaTerraceMill' && (parsed.timers.teaMill || parsed.timers.teaTerrace)) {
+                            const legacy = parsed.timers.teaMill || parsed.timers.teaTerrace;
+                            state.timers[key] = { ...createDefaultTimerState(defSec), ...legacy };
+                        } else if (key === 'snowParkSquare' && (parsed.timers.snowPark || parsed.timers.snowSquare)) {
+                            const legacy = parsed.timers.snowPark || parsed.timers.snowSquare;
+                            state.timers[key] = { ...createDefaultTimerState(defSec), ...legacy };
+                        } else {
+                            state.timers[key] = createDefaultTimerState(defSec);
+                        }
+                    });
+                }
+                if (typeof parsed.activityPoints === 'number') state.activityPoints = parsed.activityPoints;
+                if (typeof parsed.lastActivityCycleId === 'string') state.lastActivityCycleId = parsed.lastActivityCycleId;
+                if (typeof parsed.notes === 'string') state.notes = parsed.notes;
+            } catch (e) {}
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {}
+        }
+
+        // TEMA
+        function setTheme(themeName) {
+            state.theme = themeName;
+            if (themeName === 'obsidian') {
+                document.documentElement.removeAttribute('data-theme');
+            } else {
+                document.documentElement.setAttribute('data-theme', themeName);
+            }
+            ['obsidian', 'emerald', 'sapphire', 'nebula'].forEach(t => {
+                const btn = document.getElementById(`theme-btn-${t}`);
+                if (btn) btn.style.borderColor = (t === themeName) ? 'rgba(255,255,255,0.9)' : 'transparent';
+            });
+            saveState();
+        }
+
+        // PASS ÖZETİ & KANYON HAKKI
+        function getPassRewards(lvl) {
+            const table = lvl >= 8 ? 20 : (lvl >= 5 ? 15 : (lvl >= 2 ? 10 : 5));
+            const terrace = lvl >= 9 ? 250 : (lvl >= 6 ? 150 : (lvl >= 3 ? 100 : 50));
+            const mill = lvl >= 10 ? 12 : (lvl >= 7 ? 10 : (lvl >= 4 ? 8 : 4));
+            return { table, terrace, mill };
+        }
+
+        function setPassLevel(val) {
+            state.passLevel = Math.min(10, Math.max(1, parseInt(val, 10) || 1));
+            saveState();
+            renderPassSummary();
+        }
+
+        function renderPassSummary() {
+            const select = document.getElementById('pass-level-select');
+            if (select) select.value = String(state.passLevel || 1);
+            const r = getPassRewards(state.passLevel || 1);
+            document.getElementById('pass-table-val').textContent = r.table;
+            document.getElementById('pass-terrace-val').textContent = r.terrace;
+            document.getElementById('pass-mill-val').textContent = r.mill;
+        }
+
+        function adjustCanyonCharges(delta) {
+            state.canyonCharges = Math.min(3, Math.max(0, (state.canyonCharges || 0) + delta));
+            saveState();
+            renderCanyonCharges();
+        }
+
+        function renderCanyonCharges() {
+            const el = document.getElementById('canyon-charges-display');
+            if (el) el.textContent = `${state.canyonCharges || 0}/3`;
+        }
+
+        // SES MOTORU
+        let bgSilentAudio = null;
+        let chimeAudio = null;
+        let activeMediaKey = null;
+        let lastMediaUpdateSec = -1;
+
+        function createWavBlobUrl(durationSec, generatorFn) {
+            const sampleRate = 22050;
+            const numSamples = Math.floor(sampleRate * durationSec);
+            const buffer = new ArrayBuffer(44 + numSamples * 2);
+            const view = new DataView(buffer);
+            const writeStr = (offset, str) => { for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i)); };
+            writeStr(0, 'RIFF'); view.setUint32(4, 36 + numSamples * 2, true);
+            writeStr(8, 'WAVE'); writeStr(12, 'fmt ');
+            view.setUint32(16, 16, true); view.setUint16(20, 1, true); view.setUint16(22, 1, true);
+            view.setUint32(24, sampleRate, true); view.setUint32(28, sampleRate * 2, true);
+            view.setUint16(32, 2, true); view.setUint16(34, 16, true);
+            writeStr(36, 'data'); view.setUint32(40, numSamples * 2, true);
+            for (let i = 0; i < numSamples; i++) {
+                const t = i / sampleRate;
+                const sample = Math.max(-1, Math.min(1, generatorFn(t)));
+                view.setInt16(44 + i * 2, sample < 0 ? sample * 0x8000 : sample * 0x7FFF, true);
+            }
+            return URL.createObjectURL(new Blob([buffer], { type: 'audio/wav' }));
+        }
+
+        function initMobileAudioSystem() {
+            if (bgSilentAudio && chimeAudio) return;
+            try {
+                bgSilentAudio = new Audio(createWavBlobUrl(2.0, () => 0));
+                bgSilentAudio.loop = true; bgSilentAudio.volume = 0.01;
+                chimeAudio = new Audio(createWavBlobUrl(1.1, (t) => {
+                    const notes = [587.33, 739.99, 880.00, 1174.66];
+                    const idx = Math.min(3, Math.floor(t / 0.16));
+                    const localT = t - idx * 0.16;
+                    if (localT < 0 || localT > 0.45) return 0;
+                    const env = Math.sin(Math.min(1, localT / 0.02) * (Math.PI / 2)) * Math.exp(-localT * 6);
+                    return Math.sin(2 * Math.PI * notes[idx] * localT) * env * 0.75;
+                }));
+                chimeAudio.volume = 1.0;
+                if ('mediaSession' in navigator) {
+                    try {
+                        navigator.mediaSession.setActionHandler('play', () => { if (activeMediaKey && state.timers[activeMediaKey]?.status === 'PAUSED') startStandardTimer(activeMediaKey); });
+                        navigator.mediaSession.setActionHandler('pause', () => { if (activeMediaKey && state.timers[activeMediaKey]?.status === 'RUNNING') pauseTimer(activeMediaKey); });
+                    } catch (e) {}
+                }
+            } catch (e) {}
+        }
+
+        function unlockMobileAudio() {
+            try {
+                initMobileAudioSystem();
+                if (chimeAudio && chimeAudio.paused) {
+                    chimeAudio.muted = true;
+                    const p = chimeAudio.play();
+                    if (p && p.then) p.then(() => { chimeAudio.pause(); chimeAudio.currentTime = 0; chimeAudio.muted = false; }).catch(() => { chimeAudio.muted = false; });
+                }
+            } catch (e) {}
+        }
+
+        function playChime(isTest = false) {
+            if (!state.soundEnabled && !isTest) return;
+            try {
+                initMobileAudioSystem();
+                if (chimeAudio) { chimeAudio.muted = false; chimeAudio.currentTime = 0; const p = chimeAudio.play(); if (p && p.catch) p.catch(() => {}); }
+                if (isTest) showToast('🔔 Alarm sesi çalındı!', 'info');
+            } catch (e) {}
+        }
+
+        function syncMediaSessionNotification() {
+            try {
+                initMobileAudioSystem();
+                let nearestKey = null, minRemaining = Infinity;
+                ALL_TIMER_KEYS.forEach(k => {
+                    const t = state.timers[k];
+                    if (t.status === 'RUNNING' && t.remainingSec < minRemaining) { minRemaining = t.remainingSec; nearestKey = k; }
+                });
+                if (!nearestKey) {
+                    if (bgSilentAudio && !bgSilentAudio.paused) bgSilentAudio.pause();
+                    if ('mediaSession' in navigator) try { navigator.mediaSession.playbackState = 'none'; } catch (e) {}
+                    activeMediaKey = null; lastMediaUpdateSec = -1;
+                    return;
+                }
+                activeMediaKey = nearestKey;
+                const t = state.timers[nearestKey];
+                const meta = TIMER_META[nearestKey];
+                if (bgSilentAudio && bgSilentAudio.paused) { const p = bgSilentAudio.play(); if (p && p.catch) p.catch(() => {}); }
+                if ('mediaSession' in navigator && typeof MediaMetadata !== 'undefined') {
+                    try { navigator.mediaSession.playbackState = 'playing'; } catch (e) {}
+                    if (lastMediaUpdateSec !== t.remainingSec) {
+                        lastMediaUpdateSec = t.remainingSec;
+                        try {
+                            navigator.mediaSession.metadata = new MediaMetadata({
+                                title: `⏳ ${formatMMSS(t.remainingSec)} • ${meta.name}`,
+                                artist: `Bitiş: ${formatClock(t.targetEndTime).slice(0, 5)} • Avataria Asistan`,
+                                album: 'Avataria Sayaç',
+                                artwork: window.__AVATARIA_ICON_URL__ ? [{ src: window.__AVATARIA_ICON_URL__, sizes: '512x512', type: 'image/svg+xml' }] : []
+                            });
+                        } catch (e) {}
+                    }
+                }
+            } catch (e) {}
+        }
+
+        function toggleSound() {
+            state.soundEnabled = !state.soundEnabled;
+            updateSoundUI(); saveState();
+            if (state.soundEnabled) playChime(true);
+        }
+
+        function updateSoundUI() {
+            const iconEl = document.getElementById('sound-icon');
+            const textEl = document.getElementById('sound-text');
+            if (iconEl) iconEl.textContent = state.soundEnabled ? '🔊' : '🔇';
+            if (textEl) textEl.textContent = state.soundEnabled ? 'Ses Açık' : 'Ses Kapalı';
+        }
+
+        // PWA & BİLDİRİMLER
+        let swRegistration = null, deferredInstallPrompt = null;
+        async function registerInlineServiceWorker() {
+            try {
+                if (!('serviceWorker' in navigator) || !window.location.protocol.startsWith('http')) return;
+                const swCode = `self.addEventListener('install', e => self.skipWaiting()); self.addEventListener('activate', e => e.waitUntil(self.clients.claim())); self.addEventListener('notificationclick', e => { e.notification.close(); e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(c => c.length ? c[0].focus() : self.clients.openWindow('./'))); });`;
+                swRegistration = await navigator.serviceWorker.register(URL.createObjectURL(new Blob([swCode], { type: 'application/javascript' })));
+            } catch (e) {}
+        }
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault(); deferredInstallPrompt = e;
+            const btn = document.getElementById('btn-install-pwa');
+            if (btn) { btn.classList.remove('hidden'); btn.classList.add('flex'); }
+        });
+
+        async function installPWA() {
+            if (!deferredInstallPrompt) { showToast('Tarayıcı menüsünden "Ana ekrana ekle" seçeneğini kullanabilirsin.', 'info'); return; }
+            deferredInstallPrompt.prompt();
+            const { outcome } = await deferredInstallPrompt.userChoice;
+            if (outcome === 'accepted') document.getElementById('btn-install-pwa').classList.add('hidden');
+            deferredInstallPrompt = null;
+        }
+
+        function toggleNotifications() {
+            if (typeof Notification === 'undefined') { showToast('Tarayıcınız bildirimleri desteklemiyor.', 'warning'); return; }
+            if (state.notificationsEnabled) { state.notificationsEnabled = false; saveState(); updateNotifyUI(); showToast('🔕 Bildirimler kapatıldı.', 'info'); return; }
+            if (Notification.permission === 'granted') { state.notificationsEnabled = true; saveState(); updateNotifyUI(); showToast('🔔 Bildirimler açıldı.', 'success'); return; }
+            if (Notification.permission === 'denied') { showToast('Tarayıcı ayarlarından bildirim engellenmiş.', 'warning'); updateNotifyUI(); return; }
+            try {
+                Notification.requestPermission().then(perm => {
+                    state.notificationsEnabled = (perm === 'granted');
+                    saveState(); updateNotifyUI();
+                    showToast(perm === 'granted' ? '🔔 Bildirimler açıldı.' : 'Bildirim izni verilmedi.', perm === 'granted' ? 'success' : 'warning');
+                });
+            } catch (e) {}
+        }
+
+        function updateNotifyUI() {
+            const btn = document.getElementById('btn-notify'), icon = document.getElementById('notify-icon'), label = document.getElementById('notify-status-text');
+            if (!btn || !icon || !label) return;
+            if (typeof Notification === 'undefined') { icon.textContent = '🔕'; label.textContent = 'Yok'; return; }
+            if (Notification.permission === 'denied') { state.notificationsEnabled = false; icon.textContent = '🚫'; label.textContent = 'Engelli'; return; }
+            if (state.notificationsEnabled && Notification.permission === 'granted') {
+                icon.textContent = '🔔'; label.textContent = 'Bildirim Açık';
+                btn.className = 'flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 transition active:scale-95';
+            } else {
+                state.notificationsEnabled = false; icon.textContent = '🔕'; label.textContent = 'Bildirim Kapalı';
+                btn.className = 'flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-300 transition active:scale-95';
+            }
+        }
+
+        async function sendBrowserNotification(title, body, tag = 'avataria-timer') {
+            if (!state.notificationsEnabled || typeof Notification === 'undefined' || Notification.permission !== 'granted') return;
+            const opts = { body, tag, renotify: true, vibrate: [300, 150, 300] };
+            try { if (swRegistration && swRegistration.showNotification) await swRegistration.showNotification(title, opts); else new Notification(title, opts); } catch (e) {}
+        }
+
+        // TAKVİM ALARM (.ICS)
+        function createCalendarReminder(key) {
+            const t = state.timers[key], meta = TIMER_META[key], stdSec = getStandardSeconds(key);
+            const targetTime = (t.status === 'RUNNING' && t.targetEndTime) ? new Date(t.targetEndTime) : new Date(Date.now() + stdSec * 1000);
+            const endTime = new Date(targetTime.getTime() + 5 * 60 * 1000);
+            const toICSDate = (d) => d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+            const ics = [
+                'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Avataria Asistan//TR', 'BEGIN:VEVENT',
+                `UID:avataria-${key}-${Date.now()}@asistan`, `DTSTAMP:${toICSDate(new Date())}`,
+                `DTSTART:${toICSDate(targetTime)}`, `DTEND:${toICSDate(endTime)}`,
+                `SUMMARY:${meta.emoji} Avataria: ${meta.name} Hazır!`,
+                'BEGIN:VALARM', 'TRIGGER:PT0M', 'ACTION:DISPLAY', `DESCRIPTION:${meta.name} süresi doldu!`, 'END:VALARM',
+                'END:VEVENT', 'END:VCALENDAR'
+            ].join('\r\n');
+            const url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
+            const a = document.createElement('a'); a.href = url; a.download = `avataria-${key}-alarm.ics`;
+            document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+            showToast(`📅 ${targetTime.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' })} için alarm indirildi.`, 'success');
+        }
+
+        // SAYAÇ MANTIĞI
+        function startStandardTimer(key) {
+            unlockMobileAudio();
+            const t = state.timers[key], stdSec = getStandardSeconds(key);
+            if (t.status === 'PAUSED' && t.remainingSec > 0) {
+                t.status = 'RUNNING'; t.targetEndTime = Date.now() + t.remainingSec * 1000;
+            } else {
+                t.isCustomOneTime = false; t.totalSec = stdSec; t.remainingSec = stdSec;
+                t.status = 'RUNNING'; t.targetEndTime = Date.now() + stdSec * 1000;
+            }
+            saveState(); renderTimer(key); updateSummaryStrip(); updateDocumentTitle(); syncMediaSessionNotification();
+        }
+
+        function startCustomTimer(key) {
+            unlockMobileAudio();
+            const input = document.getElementById(`custom-min-${key}`);
+            const mins = parseInt(input.value, 10);
+            if (isNaN(mins) || mins <= 0) { showToast('Geçerli dakika girin.', 'warning'); return; }
+            const customSec = mins * 60, t = state.timers[key];
+            t.isCustomOneTime = true; t.totalSec = customSec; t.remainingSec = customSec;
+            t.status = 'RUNNING'; t.targetEndTime = Date.now() + customSec * 1000;
+            input.value = '';
+            saveState(); renderTimer(key); updateSummaryStrip(); updateDocumentTitle(); syncMediaSessionNotification();
+        }
+
+        function pauseTimer(key) {
+            const t = state.timers[key];
+            if (t.status !== 'RUNNING') return;
+            t.remainingSec = Math.max(0, Math.ceil((t.targetEndTime - Date.now()) / 1000));
+            t.targetEndTime = null; t.status = 'PAUSED';
+            saveState(); renderTimer(key); updateSummaryStrip(); updateDocumentTitle(); syncMediaSessionNotification();
+        }
+
+        function resetTimer(key) {
+            state.timers[key] = createDefaultTimerState(getStandardSeconds(key));
+            saveState(); renderTimer(key); updateSummaryStrip(); updateDocumentTitle(); syncMediaSessionNotification();
+        }
+
+        function finishTimer(key, playAlert = true) {
+            const t = state.timers[key], meta = TIMER_META[key];
+            t.status = 'FINISHED'; t.targetEndTime = null; t.remainingSec = 0; t.isCustomOneTime = false;
+            if (playAlert) {
+                playChime(false);
+                sendBrowserNotification(`${meta.emoji} ${meta.name} - BİTTİ!`, `Tekrar başlatabilirsin.`, `avataria-${key}`);
+                showToast(`${meta.emoji} ${meta.name} süresi bitti!`, 'warning');
+            }
+            saveState(); renderTimer(key); updateSummaryStrip(); updateDocumentTitle(); syncMediaSessionNotification();
+        }
+
+        function formatMMSS(totalSeconds) {
+            const s = Math.max(0, Math.floor(totalSeconds));
+            const hrs = Math.floor(s / 3600), mins = Math.floor((s % 3600) / 60), secs = s % 60;
+            return hrs > 0 ? `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}` : `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        }
+
+        function formatClock(ts) {
+            return ts ? new Date(ts).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) : '--:--';
+        }
+
+        function updateSummaryStrip() {
+            const activeEl = document.getElementById('summary-active-count');
+            const nextEl = document.getElementById('summary-next-timer');
+            const actEl = document.getElementById('summary-activity-mini');
+            let runningCount = 0, nearestKey = null, minRem = Infinity;
+            ALL_TIMER_KEYS.forEach(k => {
+                const t = state.timers[k];
+                if (t.status === 'RUNNING') { runningCount++; if (t.remainingSec < minRem) { minRem = t.remainingSec; nearestKey = k; } }
+            });
+            if (activeEl) activeEl.textContent = `${runningCount} / ${ALL_TIMER_KEYS.length}`;
+            if (nextEl) nextEl.textContent = nearestKey ? `${TIMER_META[nearestKey].shortName} (${formatMMSS(minRem)})` : 'Yok';
+            if (actEl) actEl.textContent = `${state.activityPoints || 0} / ${ACTIVITY_TARGET}`;
+        }
+
+        function updateDocumentTitle() {
+            const finished = ALL_TIMER_KEYS.filter(k => state.timers[k].status === 'FINISHED');
+            if (finished.length > 0) { document.title = `(BİTTİ!) ${finished.map(k => TIMER_META[k].shortName).join(', ')} - ${BASE_TITLE}`; return; }
+            let nearestKey = null, minRem = Infinity;
+            ALL_TIMER_KEYS.forEach(k => { const t = state.timers[k]; if (t.status === 'RUNNING' && t.remainingSec < minRem) { minRem = t.remainingSec; nearestKey = k; } });
+            document.title = nearestKey ? `(${formatMMSS(minRem)}) ${TIMER_META[nearestKey].shortName} - ${BASE_TITLE}` : `${BASE_TITLE} | Sayaç Paneli`;
+        }
+
+        function renderTimer(key) {
+            const t = state.timers[key], meta = TIMER_META[key], stdMin = meta.stdMin;
+            const cardEl = document.getElementById(`card-${key}`), displayEl = document.getElementById(`display-${key}`);
+            const etaEl = document.getElementById(`eta-${key}`), controlsEl = document.getElementById(`controls-${key}`);
+            if (!cardEl || !displayEl || !controlsEl) return;
+
+            displayEl.textContent = formatMMSS(t.remainingSec);
+            cardEl.classList.toggle('timer-finished-card', t.status === 'FINISHED');
+
+            if (meta.isMini) {
+                if (t.status === 'IDLE') {
+                    displayEl.className = 'font-mono text-lg font-extrabold text-white text-center my-1';
+                    etaEl.textContent = `${stdMin} dk`;
+                    controlsEl.innerHTML = `<button onclick="startStandardTimer('${key}')" class="col-span-2 py-1 px-1 rounded-lg font-bold text-[10px] bg-slate-800 hover:bg-slate-700 text-white border border-slate-700">▶ Başlat</button><button onclick="resetTimer('${key}')" class="py-1 px-1 rounded-lg font-semibold text-[10px] bg-slate-900 hover:bg-slate-800 text-slate-400 border border-slate-800">Sıfırla</button>`;
+                } else if (t.status === 'RUNNING') {
+                    displayEl.className = 'font-mono text-lg font-extrabold text-emerald-300 text-center my-1';
+                    etaEl.textContent = formatClock(t.targetEndTime).slice(0, 5);
+                    controlsEl.innerHTML = `<button onclick="pauseTimer('${key}')" class="col-span-2 py-1 px-1 rounded-lg font-bold text-[10px] bg-slate-700 hover:bg-slate-600 text-white">⏸ Dur</button><button onclick="resetTimer('${key}')" class="py-1 px-1 rounded-lg font-semibold text-[10px] bg-slate-900 hover:bg-slate-800 text-slate-400 border border-slate-800">Sıfırla</button>`;
+                } else if (t.status === 'PAUSED') {
+                    displayEl.className = 'font-mono text-lg font-extrabold text-sky-300 text-center my-1';
+                    etaEl.textContent = 'Duraklatıldı';
+                    controlsEl.innerHTML = `<button onclick="startStandardTimer('${key}')" class="col-span-2 py-1 px-1 rounded-lg font-bold text-[10px] bg-sky-500 hover:bg-sky-400 text-slate-950">▶ Devam</button><button onclick="resetTimer('${key}')" class="py-1 px-1 rounded-lg font-semibold text-[10px] bg-slate-900 hover:bg-slate-800 text-slate-400 border border-slate-800">Sıfırla</button>`;
+                } else {
+                    displayEl.className = 'font-mono text-lg font-extrabold text-rose-400 text-center my-1';
+                    etaEl.textContent = '🔔 BİTTİ!';
+                    controlsEl.innerHTML = `<button onclick="startStandardTimer('${key}')" class="col-span-2 py-1 px-1 rounded-lg font-extrabold text-[10px] bg-rose-500 hover:bg-rose-400 text-slate-950">🔄 Tekrar</button><button onclick="resetTimer('${key}')" class="py-1 px-1 rounded-lg font-semibold text-[10px] bg-slate-900 hover:bg-slate-800 text-slate-400 border border-slate-800">Sıfırla</button>`;
+                }
+                return;
+            }
+
+            const badgeEl = document.getElementById(`badge-${key}`), ringEl = document.getElementById(`ring-${key}`);
+            const ratio = t.totalSec > 0 ? Math.min(1, Math.max(0, t.remainingSec / t.totalSec)) : 0;
+            if (ringEl) ringEl.style.strokeDashoffset = RING_CIRCUMFERENCE * (1 - (t.status === 'IDLE' ? 1 : (t.status === 'FINISHED' ? 0 : ratio)));
+            const fontCls = key === 'petSleep' ? 'text-xl' : 'text-2xl';
+            const prefix = key === 'petSleep' ? 'Uyanma' : 'Bitiş';
+
+            if (t.status === 'IDLE') {
+                badgeEl.innerHTML = `<span class="text-[10px] text-slate-400 bg-slate-800/70 px-2 py-0.5 rounded-full">Hazır (${stdMin} dk)</span>`;
+                etaEl.textContent = `${prefix}: --:--`;
+                displayEl.className = `font-mono ${fontCls} font-extrabold tracking-tight text-white`;
+                controlsEl.innerHTML = `<button onclick="startStandardTimer('${key}')" class="col-span-2 py-1.5 px-2 rounded-lg font-bold text-xs theme-accent-btn text-slate-950">▶ Başlat</button><button onclick="resetTimer('${key}')" class="py-1.5 px-1 rounded-lg font-semibold text-[11px] bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700">Sıfırla</button>`;
+            } else if (t.status === 'RUNNING') {
+                badgeEl.innerHTML = t.isCustomOneTime ? `<span class="text-[10px] font-semibold text-amber-300 bg-amber-500/15 px-2 py-0.5 rounded-full">⚡ Özel Süre</span>` : `<span class="text-[10px] font-semibold text-emerald-300 bg-emerald-500/15 px-2 py-0.5 rounded-full">⏳ Çalışıyor</span>`;
+                etaEl.textContent = `${prefix}: ${formatClock(t.targetEndTime).slice(0, 5)}`;
+                displayEl.className = `font-mono ${fontCls} font-extrabold tracking-tight text-white`;
+                controlsEl.innerHTML = `<button onclick="pauseTimer('${key}')" class="col-span-2 py-1.5 px-2 rounded-lg font-bold text-xs bg-slate-700 hover:bg-slate-600 text-white">⏸ Duraklat</button><button onclick="resetTimer('${key}')" class="py-1.5 px-1 rounded-lg font-semibold text-[11px] bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700">Sıfırla</button>`;
+            } else if (t.status === 'PAUSED') {
+                badgeEl.innerHTML = `<span class="text-[10px] font-semibold text-sky-300 bg-sky-500/15 px-2 py-0.5 rounded-full">⏸ Duraklatıldı</span>`;
+                etaEl.textContent = 'Duraklatıldı';
+                displayEl.className = `font-mono ${fontCls} font-extrabold tracking-tight text-slate-300`;
+                controlsEl.innerHTML = `<button onclick="startStandardTimer('${key}')" class="col-span-2 py-1.5 px-2 rounded-lg font-bold text-xs bg-sky-500 hover:bg-sky-400 text-slate-950">▶ Devam</button><button onclick="resetTimer('${key}')" class="py-1.5 px-1 rounded-lg font-semibold text-[11px] bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700">Sıfırla</button>`;
+            } else {
+                badgeEl.innerHTML = `<span class="text-[10px] font-extrabold text-rose-300 bg-rose-500/25 px-2 py-0.5 rounded-full animate-bounce">🔔 BİTTİ!</span>`;
+                etaEl.textContent = key === 'petSleep' ? 'Uyandı!' : 'Hazır!';
+                displayEl.className = `font-mono ${fontCls} font-extrabold tracking-tight text-rose-400`;
+                controlsEl.innerHTML = `<button onclick="startStandardTimer('${key}')" class="col-span-2 py-1.5 px-2 rounded-lg font-extrabold text-xs bg-gradient-to-r from-rose-500 to-amber-500 text-slate-950">🔄 Tekrar</button><button onclick="resetTimer('${key}')" class="py-1.5 px-1 rounded-lg font-semibold text-[11px] bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700">Sıfırla</button>`;
+            }
+        }
+
+        // AKTİFLİK
+        function getActivityCycleId(nowMs = Date.now()) {
+            const d = new Date(nowMs);
+            if (d.getHours() >= 21) d.setDate(d.getDate() + 1);
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        }
+
+        function getMsUntilNext21(nowMs = Date.now()) {
+            const t = new Date(nowMs); t.setHours(21, 0, 0, 0);
+            if (nowMs >= t.getTime()) t.setDate(t.getDate() + 1);
+            return t.getTime() - nowMs;
+        }
+
+        function checkAutoResetActivity(nowMs = Date.now(), notify = true) {
+            const cur = getActivityCycleId(nowMs);
+            if (!state.lastActivityCycleId) { state.lastActivityCycleId = cur; saveState(); return; }
+            if (state.lastActivityCycleId !== cur) {
+                state.lastActivityCycleId = cur; state.activityPoints = 0;
+                const el = document.getElementById('activity-input'); if (el) el.value = 0;
+                saveState(); renderActivity(); updateSummaryStrip();
+                if (notify) showToast('🕘 21:00 — Aktiflik sıfırlandı!', 'info');
+            }
+        }
+
+        function updateActivityFromInput() {
+            const v = parseInt(document.getElementById('activity-input').value, 10);
+            state.activityPoints = (isNaN(v) || v < 0) ? 0 : v;
+            state.lastActivityCycleId = getActivityCycleId();
+            saveState(); renderActivity(); updateSummaryStrip();
+        }
+
+        function addActivityPoints(amt) {
+            state.activityPoints = Math.max(0, (state.activityPoints || 0) + amt);
+            state.lastActivityCycleId = getActivityCycleId();
+            document.getElementById('activity-input').value = state.activityPoints;
+            saveState(); renderActivity(); updateSummaryStrip();
+        }
+
+        function resetActivity(manual = false) {
+            state.activityPoints = 0; state.lastActivityCycleId = getActivityCycleId();
+            document.getElementById('activity-input').value = 0;
+            saveState(); renderActivity(); updateSummaryStrip();
+            if (manual) showToast('Aktiflik sıfırlandı.', 'info');
+        }
+
+        function renderActivity() {
+            const pts = state.activityPoints || 0;
+            const inputEl = document.getElementById('activity-input');
+            if (document.activeElement !== inputEl) inputEl.value = pts;
+            const pct = Math.min(100, Math.round((pts / ACTIVITY_TARGET) * 100));
+            document.getElementById('activity-percent-label').textContent = `%${pct}`;
+            const bar = document.getElementById('activity-progress-bar');
+            bar.style.width = `${pct}%`;
+            const lbl = document.getElementById('activity-status-label');
+            if (pts >= ACTIVITY_TARGET) {
+                lbl.textContent = `✅ Tamamlandı (+${pts - ACTIVITY_TARGET})`;
+                lbl.className = 'font-bold text-emerald-400';
+                bar.className = 'h-full bg-gradient-to-r from-emerald-500 to-teal-400 transition-all duration-300 rounded-full';
+            } else {
+                lbl.textContent = `Kalan: ${ACTIVITY_TARGET - pts}`;
+                lbl.className = 'font-bold theme-accent-text';
+                bar.className = 'h-full theme-accent-btn transition-all duration-300 rounded-full';
+            }
+        }
+
+        // TICK
+        function tick() {
+            const now = Date.now();
+            const clockEl = document.getElementById('live-clock');
+            if (clockEl) clockEl.textContent = new Date(now).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+            checkAutoResetActivity(now, true);
+            const cdEl = document.getElementById('activity-reset-countdown');
+            if (cdEl) cdEl.textContent = formatMMSS(Math.ceil(getMsUntilNext21(now) / 1000));
+            let changed = false;
+            ALL_TIMER_KEYS.forEach(k => {
+                const t = state.timers[k];
+                if (t && t.status === 'RUNNING' && t.targetEndTime) {
+                    const diff = Math.ceil((t.targetEndTime - now) / 1000);
+                    if (diff <= 0) finishTimer(k, true);
+                    else if (t.remainingSec !== diff) { t.remainingSec = diff; renderTimer(k); changed = true; }
+                }
+            });
+            if (changed) { updateSummaryStrip(); updateDocumentTitle(); syncMediaSessionNotification(); }
+        }
+
+        // NOTLAR
+        let saveBadgeTimer = null;
+        function saveNotes() {
+            state.notes = document.getElementById('player-notes').value;
+            saveState(); updateCharCount();
+            const b = document.getElementById('notes-saved-badge');
+            b.classList.remove('opacity-0');
+            clearTimeout(saveBadgeTimer);
+            saveBadgeTimer = setTimeout(() => b.classList.add('opacity-0'), 1200);
+        }
+
+        function insertTimestamp() {
+            const ta = document.getElementById('player-notes');
+            const p = ta.value.length > 0 && !ta.value.endsWith('\n') ? '\n' : '';
+            ta.value += `${p}[${new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' })}] `;
+            ta.focus(); saveNotes();
+        }
+
+        function clearNotes() {
+            document.getElementById('player-notes').value = '';
+            state.notes = ''; saveState(); updateCharCount();
+        }
+
+        function updateCharCount() {
+            const el = document.getElementById('notes-char-count');
+            if (el) el.textContent = `${(state.notes || '').length} karakter`;
+        }
+
+        // TOAST
+        function showToast(msg, type = 'info') {
+            const c = document.getElementById('toast-container'); if (!c) return;
+            const d = document.createElement('div');
+            const s = { success: 'bg-slate-900 border-emerald-500/60 text-emerald-200', warning: 'bg-slate-900 border-rose-500/70 text-rose-200', info: 'bg-slate-900 border-amber-500/60 text-amber-200' };
+            d.className = `pointer-events-auto border ${s[type] || s.info} backdrop-blur-xl px-3 py-2 rounded-xl shadow-xl text-[11px] font-medium flex items-center justify-between gap-2 transition-all duration-300 translate-y-2 opacity-0`;
+            d.innerHTML = `<span>${msg.replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]))}</span><button onclick="this.parentElement.remove()" class="text-slate-400 hover:text-white font-bold">✕</button>`;
+            c.appendChild(d);
+            requestAnimationFrame(() => d.classList.remove('translate-y-2', 'opacity-0'));
+            setTimeout(() => { d.classList.add('opacity-0', 'translate-y-2'); setTimeout(() => d.remove(), 300); }, 3500);
+        }
+
+        // BAŞLAT
+        let started = false;
+        function initApp() {
+            if (started) return; started = true;
+            tick(); setInterval(tick, 250);
+            loadState(); setTheme(state.theme || 'obsidian');
+            updateSoundUI(); updateNotifyUI();
+            const now = Date.now();
+            checkAutoResetActivity(now, false);
+            ALL_TIMER_KEYS.forEach(k => {
+                const t = state.timers[k];
+                if (t.status === 'RUNNING' && t.targetEndTime && t.targetEndTime <= now) finishTimer(k, false);
+                else renderTimer(k);
+            });
+            renderPassSummary(); renderCanyonCharges();
+            updateSummaryStrip(); updateDocumentTitle(); syncMediaSessionNotification(); renderActivity();
+            const n = document.getElementById('player-notes'); if (n) n.value = state.notes || '';
+            updateCharCount(); registerInlineServiceWorker();
+        }
+        document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', initApp) : initApp();
+        window.onload = initApp;
+    </script>
+
+<style id="professional-mobile-upgrade">
+:root { color-scheme: dark; }
+html { scroll-behavior:smooth; -webkit-tap-highlight-color:transparent; }
+body { padding-bottom:env(safe-area-inset-bottom); font-feature-settings:"ss01" on; }
+button, input, textarea, select { touch-action:manipulation; }
+button { min-height:36px; }
+@media(max-width:640px){
+ body { font-size:14px; }
+ header { padding-top:env(safe-area-inset-top); }
+ header .max-w-7xl { padding-left:12px!important;padding-right:12px!important; }
+ header .max-w-7xl > div { width:100%; }
+ header .max-w-7xl > div:first-child { flex:1 1 100%; }
+ header .max-w-7xl > div:last-child { justify-content:space-between;width:100%;gap:6px; }
+ #btn-install-pwa,#btn-notify,#btn-sound-toggle { min-height:40px;padding:8px 10px!important;border-radius:12px!important; }
+ main { padding-left:10px!important;padding-right:10px!important; }
+ .theme-card { border-radius:16px!important; }
+ input,textarea,select { font-size:16px!important;max-width:100%; }
+ button:active { transform:scale(.97); }
+ #toast-container { bottom:calc(12px + env(safe-area-inset-bottom));left:0;right:0;margin:auto; }
+}
+@media(min-width:641px) and (max-width:1024px){ main {padding-left:18px!important;padding-right:18px!important;} }
+:focus-visible { outline:2px solid var(--accent-main);outline-offset:2px; }
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important;}}
+</style>
+<script id="mobile-notification-improvements">
+/* Mobil tarayıcı bildirimleri: izin açıkken uygulama görünür değilse sistem bildirimi kullan. */
+(function(){
+ const original = window.showToast;
+ window.addEventListener('visibilitychange',()=>{
+   if(document.visibilityState==='visible' && typeof updateSummaryStrip==='function') {
+     try { updateSummaryStrip(); } catch(e){}
+   }
+ });
+ window.addEventListener('pageshow',()=>{ try { if(typeof tick==='function') tick(); } catch(e){} });
+ window.addEventListener('online',()=>{ try { if(typeof showToast==='function') showToast('Bağlantı yeniden kuruldu.','info'); } catch(e){} });
+ window.addEventListener('beforeunload',()=>{});
+})();
+</script>
+
+</body>
+</html>
